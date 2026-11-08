@@ -1,0 +1,10 @@
+[
+  { "produit": "tensiometre", "auteur": "Dr Martin", "note": 5, "texte": "Mesures fiables, très simple à utiliser au cabinet." },
+  { "produit": "tensiometre", "auteur": "Claire L.", "note": 4, "texte": "Bon appareil, le brassard est un peu juste pour les grands bras." },
+  { "produit": "tensiometre", "auteur": "<b>Pirate</b>", "note": 3, "texte": "<img src=\"x\" onerror=\"alert(1)\">" },
+  { "produit": "tensiometre", "auteur": "Note truquée", "note": 50, "texte": "Cette note est impossible." },
+  { "produit": "oxymetre", "auteur": "Inès B.", "note": 5, "texte": "Lecture rapide et écran lisible." }
+]
+
+
+

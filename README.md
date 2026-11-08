@@ -48,10 +48,36 @@ Détail des constats : [docs/responsive.md](docs/responsive.md).
 
 | Page      | Accessibilité | Performance |
 |-----------|---------------|-------------|
-| Accueil   | à compléter   | à compléter |
-| Catégorie | à compléter   | à compléter |
-| Produit   | à compléter   | à compléter |
+| Accueil   | 100           |  99         |
+| Catégorie | 99            | 99          |
+| Produit   | 100           | 98          |
 
 ## Sécurité
 
 CSP sur chaque page, formulaires de compte en `post`, liens externes en `https` avec `noopener`, `.gitignore`. Détail : [docs/securite.md](docs/securite.md).
+
+
+## JavaScript (jour 3)
+
+Un seul fichier est relié aux pages : `js/main.js`, le point d'entrée. Il importe les autres modules (`type="module"`, à ouvrir avec Live Server).
+
+| Fichier | Rôle |
+|---------|------|
+| `js/main.js` | Le point d'entrée : branche tout le reste |
+| `js/produits.js` | Les données : un objet par produit, et `trouverProduit(id)` |
+| `js/tri.js` | Les tris : recommandé, prix croissant, prix décroissant (liste blanche) |
+| `js/outils.js` | `formaterPrix` : 89.9 → 89,90 € |
+| `js/catalogue.js` | Crée les cartes produit, avec `textContent` seulement |
+| `js/panier.js` | L'état du panier, sauvegardé dans `localStorage` (id et quantité seulement) |
+| `js/vue-panier.js` | L'affichage de la page Panier |
+| `js/icone-panier.js` | Le point rouge et le texte caché du lien Panier |
+| `js/menu.js` | Le menu burger (`aria-expanded`, touche Échap) |
+| `js/carrousel.js` | Les boutons du carrousel et la pastille active |
+| `js/fiche.js` | La fiche produit : achat bloqué si épuisé, quantité vérifiée |
+| `js/avis.js` | Les avis clients, chargés avec `fetch` depuis `data/avis.json` |
+| `js/recherche.js` | La recherche sans accent et les filtres lus dans l'adresse |
+| `js/tests.js` | Les tests, lancés avec `categorie.html?tests` |
+
+**La règle du tri** : les produits prioritaires en tête, les autres au milieu, les épuisés toujours à la fin, même dans le tri par prix.
+
+**La règle de sécurité** : une donnée s'écrit toujours avec `textContent`, jamais avec `innerHTML`. Toute valeur venue de l'adresse, d'un champ ou du stockage est vérifiée avant d'être utilisée. Voir `docs/securite.md` et `docs/tests-js.md`.

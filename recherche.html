@@ -11,6 +11,7 @@
   <link rel="icon" href="img/favicon.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -21,7 +22,7 @@
       <img src="img/logo.svg" alt="Althea Systems, accueil" width="160" height="40">
     </a>
     <a class="panier" href="panier.html">Panier
-      <span class="visually-hidden">(2 articles)</span>
+      <span class="visually-hidden">(0 articles)</span>
     </a>
     <button class="menu-bouton" type="button"
       aria-expanded="true"
@@ -55,7 +56,7 @@
 
     <div class="recherche-avancee">
 
-      <!-- Les filtres (§ VII) : la recherche part dans l'adresse -->
+      <!-- Les filtres (§ VII) : la recherche part dans l'adresse, relue par js/recherche.js -->
       <form class="facettes" action="recherche.html" method="get">
         <h2>Filtrer</h2>
 
@@ -111,11 +112,11 @@
 
         <p>
           <label for="f-tri">Trier par</label>
+          <!-- Les valeurs sont celles de la liste blanche TRIS (js/tri.js) -->
           <select id="f-tri" name="tri">
-            <option value="prix-asc">Prix croissant</option>
-            <option value="prix-desc">Prix décroissant</option>
-            <option value="nouveaute">Nouveauté</option>
-            <option value="disponibilite">Disponibilité</option>
+            <option value="recommande">Recommandé</option>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
           </select>
         </p>
 
@@ -126,59 +127,15 @@
 
       <!-- Les résultats : les mêmes cartes que la page Catégorie -->
       <section class="resultats" aria-labelledby="titre-resultats">
-        <h2 id="titre-resultats">Résultats : 6 produits</h2>
+        <h2 id="titre-resultats">Résultats</h2>
+        <p id="aucun-resultat" hidden>Aucun produit ne correspond à votre recherche.</p>
 
-        <ul class="produits liste-reset">
-          <li>
-            <article class="produit">
-              <img src="img/thermometre.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Thermomètre médical sans contact</a></h3>
-              <p class="prix"><data value="29.90">29,90 €</data></p>
-              <p class="stock">En stock</p>
-            </article>
-          </li>
-          <li>
-            <article class="produit">
-              <img src="img/oxymetre.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Oxymètre de pouls</a></h3>
-              <p class="prix"><data value="24.90">24,90 €</data></p>
-              <p class="stock">En stock</p>
-            </article>
-          </li>
-          <li>
-            <article class="produit">
-              <img src="img/stethoscope.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Stéthoscope double pavillon</a></h3>
-              <p class="prix"><data value="39.90">39,90 €</data></p>
-              <p class="stock">En stock</p>
-            </article>
-          </li>
-          <li>
-            <article class="produit">
-              <img src="img/otoscope.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Otoscope de diagnostic</a></h3>
-              <p class="prix"><data value="79.00">79,00 €</data></p>
-              <p class="stock">En stock</p>
-            </article>
-          </li>
-          <li>
-            <article class="produit">
-              <img src="img/glucometre.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Glucomètre avec bandelettes</a></h3>
-              <p class="prix"><data value="19.90">19,90 €</data></p>
-              <p class="stock">En stock</p>
-            </article>
-          </li>
-          <li>
-            <article class="produit">
-              <img src="img/tensiometre.jpg" alt="" width="400" height="300" loading="lazy">
-              <h3><a href="produit.html">Tensiomètre électronique de bras</a></h3>
-              <p class="prix"><data value="49.90">49,90 €</data></p>
-              <p class="stock stock-rupture">En rupture de stock</p>
-            </article>
-          </li>
+        <!-- Résultats : les cartes sont créées par js/recherche.js -->
+        <ul id="resultats-produits" class="produits liste-reset">
+          <!-- les cartes sont créées par le JavaScript -->
         </ul>
 
+        <!-- Pagination : cachée par js/recherche.js (tous les résultats tiennent sur une page) -->
         <nav class="pagination" aria-label="Pagination">
           <ul class="liste-reset">
             <li><a href="recherche.html?page=1" aria-current="page"><span class="visually-hidden">Page </span>1</a></li>

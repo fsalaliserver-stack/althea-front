@@ -15,6 +15,7 @@
   <link rel="icon" href="img/favicon.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -65,9 +66,8 @@
     </nav>
 
     <!-- Fiche produit : 3 zones -->
-    <article class="fiche">
-
-      <!-- Zone 1 : les photos (étapes 19 et 21) -->
+    <article class="fiche" data-id="tensiometre">
+      <!-- Zone 1 : les photos -->
       <section class="fiche-images" aria-label="Photos du produit">
         <ul class="defile galerie liste-reset" tabindex="0"
             aria-label="Photos du produit, à faire défiler">
@@ -102,13 +102,15 @@
       <div class="fiche-infos">
         <h1>Tensiomètre électronique de bras</h1>
         <p class="prix-fiche"><data value="49.90">49,90 €</data> TTC</p>
-        <p class="stock stock-rupture">Disponibilité : en rupture de stock</p>
+        <!-- Le stock vient des données : js/fiche.js écrit ce texte -->
+        <p class="stock">Disponibilité : en stock</p>
 
-        <!-- Formulaire d’achat (produit épuisé : champ et bouton désactivés) -->
+        <!-- Formulaire d’achat : js/fiche.js le bloque si le produit est épuisé -->
         <form class="achat" action="panier.html">
           <label for="quantite">Quantité</label>
-          <input id="quantite" name="quantite" type="number" min="1" max="10" value="1" disabled>
-          <button class="btn" type="submit" disabled>En rupture de stock</button>
+          <input id="quantite" name="quantite" type="number" min="1" max="10" value="1">
+          <button class="btn" type="submit">Ajouter au panier</button>
+          <p class="message-achat" aria-live="polite"></p>
         </form>
       </div>
 
@@ -126,7 +128,7 @@
           </dl>
         </section>
 
-        <!-- Étape 23 : le tableau des tailles -->
+        <!-- Le tableau des tailles -->
         <section class="tailles-brassard" aria-labelledby="titre-tailles">
           <h2 id="titre-tailles">Choisir la taille du brassard</h2>
           <p>Mesurez le tour du bras à mi-hauteur, entre l’épaule et le coude, avec un mètre ruban.</p>
@@ -172,8 +174,12 @@
       </div>
     </article>
 
-      
-
+    <!-- Avis clients : chargés par js/avis.js depuis data/avis.json -->
+    <section class="avis" aria-labelledby="titre-avis">
+      <h2 id="titre-avis">Avis clients</h2>
+      <p id="etat-avis" aria-live="polite">Chargement des avis…</p>
+      <ul id="liste-avis" class="liste-reset"></ul>
+    </section>
 
     <!-- Produits similaires : 6 cartes -->
     <section class="top-produits" aria-labelledby="titre-similaires">

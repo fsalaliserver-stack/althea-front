@@ -558,3 +558,173 @@ main { padding-block: var(--espace); }
     content: " (" attr(href) ")";
   }
 }
+
+/* Filtre du catalogue : cible tactile de 44 px minimum */
+.filtre label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.filtre input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Choix du tri : 44 px, et les couleurs de la page (marche en mode sombre) */
+.filtre select {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  font: inherit;
+  color: inherit;
+  background-color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+
+/* Point rouge du panier : seulement avec la classe a-des-articles */
+.panier {
+  position: relative;
+}
+
+.panier::after {
+  content: '';
+  display: none;
+  position: absolute;
+  top: -0.2rem;
+  right: -0.7rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: #c62828;
+}
+
+.panier.a-des-articles::after {
+  display: block;
+}
+
+/* Bouton d'ajout : cible tactile de 44 px */
+.produit .ajouter {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.produit .ajouter:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Menu burger : sur téléphone, le menu suit aria-expanded */
+@media (max-width: 47.99rem) {
+  .entete:has(.menu-bouton[aria-expanded="false"]) .menu {
+    display: none;
+  }
+}
+
+/* À partir de 48rem : assez de place, pas de bouton, menu toujours visible */
+@media (min-width: 48rem) {
+  .menu-bouton {
+    display: none;
+  }
+}
+
+/* Boutons du carrousel : côte à côte, 44 px minimum */
+.carrousel-boutons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.carrousel-boutons button {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* Pastilles du carrousel : des ronds vides ; la pastille active est pleine et plus grande */
+.pastilles {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.pastilles a {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.pastilles a[aria-current] {
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+}
+
+/* Page Panier : une ligne par article, lisible en mode clair et sombre */
+.lignes-panier {
+  display: grid;
+  gap: 1rem;
+}
+
+.ligne-panier {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.ligne-panier .nom {
+  grid-column: 1 / -1;
+  font-weight: bold;
+  margin: 0;
+}
+
+.ligne-panier input,
+.ligne-panier button {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background-color: inherit;
+}
+
+.ligne-panier input {
+  width: 5rem;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+.ligne-panier .sous-total {
+  margin: 0;
+}
+
+.ligne-panier .supprimer {
+  padding: 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.total-panier {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+#titre-panier:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}

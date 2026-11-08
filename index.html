@@ -11,6 +11,7 @@
   <link rel="icon" href="img/favicon.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -54,16 +55,16 @@
     <!-- Titre principal : un seul h1 par page -->
     <h1>Le matériel médical de pointe pour votre cabinet, livré partout</h1>
 
-    <!-- Carrousel : 3 slides -->
+        <!-- Carrousel : 3 slides -->
     <section class="carrousel" aria-label="À la une">
-      <ul class="defile liste-reset" tabindex="0" aria-label="À la une, à faire défiler">
+      <ul id="une-defile" class="defile liste-reset" tabindex="0" aria-label="À la une, à faire défiler">
         <li id="une-1" class="slide">
           <picture>
             <source media="(min-width: 48rem)" srcset="img/slide-1-large.jpg">
             <img src="img/slide-1-carre.jpg"
-                 alt="Un tensiomètre électronique posé sur un bureau de médecin"
-                 width="800" height="800"
-                 fetchpriority="high">
+              alt="Un tensiomètre électronique posé sur un bureau de médecin"
+              width="800" height="800"
+              fetchpriority="high">
           </picture>
           <div class="slide-texte">
             <p>Des appareils de diagnostic fiables pour votre cabinet.</p>
@@ -91,6 +92,12 @@
         <a href="#une-2"><span class="visually-hidden">Slide 2</span></a>
         <a href="#une-3"><span class="visually-hidden">Slide 3</span></a>
       </nav>
+
+      <!-- Boutons du carrousel : pour la souris simple et le clavier -->
+      <div class="carrousel-boutons">
+        <button class="precedent" type="button" aria-controls="une-defile">Précédent</button>
+        <button class="suivant" type="button" aria-controls="une-defile">Suivant</button>
+      </div>
     </section>
 
     <!-- Texte de présentation -->

@@ -1,17 +1,33 @@
 // js/main.js · point d'entrée, chargé sur TOUTES les pages
-import { produits } from './produits.js';
+import { produits, chargerProduits } from './produits.js';
 import { trierPar, lireTri } from './tri.js';
 import { afficherCatalogue } from './catalogue.js';
-import { ajouter, recharger, CLE } from './panier.js';
+import { ajouter, recharger, initialiserPanier, CLE } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserMenu } from './menu.js';
 import { initialiserCarrousel } from './carrousel.js';
 import { initialiserFiche } from './fiche.js';
 import { chargerAvis } from './avis.js';
 import { initialiserRecherche } from './recherche.js';
-import { afficherPanier, initialiserPanier } from './vue-panier.js';
+import { afficherPanier, initialiserPanier as initialiserVuePanier } from './vue-panier.js';
+import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 import { lancerTests } from './tests.js';
 
+// 1. Les données d'abord : tout le reste en dépend
+const fin = montrerChargement();
+try {
+  await chargerProduits();
+} catch (erreur) {
+  console.error(erreur);          // le détail, pour le développeur
+  montrerErreurDonnees(erreur);   // un message clair, pour le client
+} finally {
+  fin();                          // dans tous les cas
+}
+
+// 2. Le panier, qui a besoin des produits pour vérifier ses lignes
+initialiserPanier();
+
+// 3. L'affichage
 // Délégation : un seul écouteur par liste pour tous les boutons « Ajouter »
 const brancherAjout = (liste) => {
   liste.addEventListener('click', (event) => {
@@ -58,7 +74,7 @@ initialiserCarrousel();
 initialiserFiche();
 chargerAvis();
 initialiserRecherche();
-initialiserPanier();
+initialiserVuePanier();   // la page Panier (alias de vue-panier.js)
 mettreAJourIcone();
 
 // Un autre onglet a modifié le panier : on se met à jour

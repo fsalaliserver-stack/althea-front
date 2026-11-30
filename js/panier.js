@@ -3,6 +3,10 @@ import { trouverProduit } from './produits.js';
 
 export const CLE = 'althea-panier';
 
+// Le panier démarre vide : il sera rempli par initialiserPanier(),
+// une fois les produits chargés (charger() a besoin des produits pour vérifier les lignes)
+export const panier = [];
+
 const sauvegarder = () => {
   try {
     localStorage.setItem(CLE, JSON.stringify(panier));   // tableau → texte : seulement { id, quantite }
@@ -25,10 +29,14 @@ function charger() {
   }
 }
 
-export const panier = charger();   // relu au chargement de chaque page
 // splice remplace le CONTENU du tableau : panier est une const importée ailleurs
 export function recharger() {
   panier.splice(0, panier.length, ...charger());
+}
+
+// CHANGÉ : à appeler APRÈS chargerProduits()
+export function initialiserPanier() {
+  recharger();
 }
 
 export function ajouter(id) {

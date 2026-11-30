@@ -694,3 +694,31 @@ main {
   color: var(--couleur-texte);
 }
 .ligne-panier .sous-total { font-weight: 700; }
+
+/* Chargement et erreur de données */
+.etat-chargement {
+  display: flex;
+  align-items: center;
+  gap: var(--espace);
+  min-height: var(--cible);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .etat-chargement::before {
+    content: "";
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid var(--couleur-primaire);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: tourner 0.8s linear infinite;
+  }
+  @keyframes tourner { to { transform: rotate(360deg); } }
+}
+
+.alerte-site {
+  padding: var(--espace);
+  border: 2px solid var(--couleur-alerte);
+  border-radius: var(--rayon);
+  background: var(--couleur-surface);
+}

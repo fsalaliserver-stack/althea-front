@@ -20,11 +20,17 @@ function charger() {
   }
 }
 
-// Au chargement de chaque page, le panier repart de ce qui était enregistré
-export const panier = charger();
+// Vide au départ : on le remplit seulement quand les produits sont arrivés
+export const panier = [];
+
+// À appeler après chargerProduits() : charger() vérifie que chaque produit existe
+export function initialiserPanier() {
+  recharger();
+}
 
 // Ajoute 1 exemplaire : +1 si le produit est déjà là, sinon nouvelle ligne
 export function ajouter(id) {
+  if (!trouverProduit(id)) return;      // produit inconnu : on ne l'ajoute pas
   const ligne = panier.find((l) => l.id === id);
   if (ligne) ligne.quantite += 1;
   else panier.push({ id, quantite: 1 });

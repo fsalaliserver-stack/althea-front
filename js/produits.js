@@ -1,15 +1,51 @@
-// Catalogue Althea · catégorie Diagnostic
-// Un objet par produit : id, nom, prix (nombre), stock (0 = épuisé), prioritaire
-export const produits = [
-  { id: 'thermometre', nom: 'Thermomètre médical sans contact', prix: 29.9, stock: 25, prioritaire: false },
-  { id: 'oxymetre',    nom: 'Oxymètre de pouls',                prix: 24.9, stock: 18, prioritaire: true  },
-  { id: 'stethoscope', nom: 'Stéthoscope double pavillon',      prix: 39.9, stock: 12, prioritaire: false },
-  { id: 'otoscope',    nom: 'Otoscope de diagnostic',           prix: 79,   stock: 0,  prioritaire: false }, // épuisé
-  { id: 'glucometre',  nom: 'Glucomètre avec bandelettes',      prix: 19.9, stock: 30, prioritaire: false },
-  { id: 'tensiometre', nom: 'Tensiomètre électronique de bras', prix: 49.9, stock: 0,  prioritaire: true  }, // prioritaire ET épuisé : le piège
-// Produit piège (test XSS permanent) : son nom contient du code
-  { id: 'gants-nitrile', nom: 'Gants nitrile <img src="x" onerror="alert(1)">', prix: 12.9, stock: 0, prioritaire: false },
-];
+// js/produits.js
+// Catalogue Althea : lu depuis data/produits.json, vérifié produit par produit
+export const produits = []; // vide au départ, rempli par chargerProduits()
+
+export const echec = (type, message) =>
+  Object.assign(new Error(message), { type });
+
+export function produitValide(p) {
+  return (
+    p !== null && typeof p === 'object' &&
+    typeof p.id === 'string' && /^[a-z0-9-]+$/.test(p.id) &&
+    typeof p.nom === 'string' && p.nom.trim() !== '' &&
+    Number.isFinite(p.prix) && p.prix >= 0 &&
+    Number.isInteger(p.stock) && p.stock >= 0
+  );
+}
+
+export async function chargerProduits() {
+  let reponse;
+  try {
+    reponse = await fetch('data/produits.json');
+  } catch {
+    throw echec('reseau', 'pas de réseau');
+  }
+  if (reponse.status === 404) throw echec('absent', 'fichier absent');
+  if (!reponse.ok) throw echec('serveur', `erreur serveur ${reponse.status}`);
+
+  let donnees;
+  try {
+    donnees = await reponse.json();
+  } catch {
+    throw echec('format', 'JSON invalide');
+  }
+  if (!Array.isArray(donnees)) throw echec('format', 'un tableau est attendu');
+
+  const valides = donnees
+    .filter(produitValide)
+    .map((p) => ({
+      description: '',
+      categorie: '',
+      dateAjout: '',
+      prioritaire: false,
+      caracteristiques: [],
+      ...p,
+    }));
+
+  produits.splice(0, produits.length, ...valides);
+}
 
 // Renvoie le produit qui a cet id (ou undefined s'il n'existe pas)
 export const trouverProduit = (id) => produits.find((p) => p.id === id);

@@ -59,7 +59,7 @@ export function afficherPanier() {
 }
 
 // Les écouteurs de la page Panier (délégation : un seul par type d'événement)
-export function initialiserPanier() {
+export function initialiserVuePanier() {
   const liste = document.querySelector('#lignes-panier');
   if (!liste) return;
   const titre = document.querySelector('#titre-panier');

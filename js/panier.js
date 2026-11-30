@@ -20,8 +20,14 @@ function charger() {
   }
 }
 
-// Au chargement de chaque page, le panier repart de ce qui était enregistré
-export const panier = charger();
+// Vide au départ : on le remplit seulement quand les produits sont arrivés
+export const panier = [];
+
+// Appelée par main.js après chargerProduits()
+export function initialiserPanier() {
+  recharger();
+}
+
 
 // Ajoute 1 exemplaire : +1 si le produit est déjà là, sinon nouvelle ligne
 export function ajouter(id) {

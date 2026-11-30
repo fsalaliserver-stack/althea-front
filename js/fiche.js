@@ -2,6 +2,7 @@
 import { trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
+import { formaterPrix } from './outils.js';
 
 export function initialiserFiche() {
   const fiche = document.querySelector('.fiche');
@@ -9,6 +10,13 @@ export function initialiserFiche() {
 
   const produit = trouverProduit(fiche.dataset.id);     // data-id → le produit dans les données
   if (!produit) return;
+
+    // Le prix vient des données, pas du HTML
+  const prix = fiche.querySelector('.prix-fiche data');
+  if (prix) {
+    prix.value = produit.prix;
+    prix.textContent = formaterPrix(produit.prix);
+  }
 
   const form = fiche.querySelector('.achat');
   const champ = fiche.querySelector('#quantite');

@@ -2,6 +2,7 @@
 import { produits } from './produits.js';
 import { trierPar, lireTri } from './tri.js';
 import { afficherCatalogue } from './catalogue.js';
+import { nombreProduits } from './outils.js';
 
 // Sans accents, sans majuscules, sans espaces autour : « StéThoscope » → « stethoscope »
 export const normaliser = (texte) =>
@@ -40,8 +41,8 @@ export function initialiserRecherche() {
   const titre = document.querySelector('#titre-resultats');
   if (titre) {
     titre.textContent = mot
-      ? `Résultats pour « ${mot} » : ${trouves.length} produits`
-      : `Résultats : ${trouves.length} produits`;
+      ? `Résultats pour « ${mot} » : ${nombreProduits(trouves.length)}`
+      : `Résultats : ${nombreProduits(trouves.length)}`;
   }
   const aucun = document.querySelector('#aucun-resultat');
   if (aucun) aucun.hidden = trouves.length > 0;

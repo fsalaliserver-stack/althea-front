@@ -10,7 +10,7 @@ Vérification point par point des pages Connexion et Inscription, avant d’ajou
 | `method="post"` (le mot de passe ne part pas dans l’adresse) | ✔ | ✔ |
 | « (obligatoire) » dans les labels | ✔ | ✔ |
 | Champs de 44 px au moins | ✔ | ✔ |
-| 0 erreur au validateur HTML | à vérifier | à vérifier |
+| 0 erreur au validateur HTML | ✔ | ✔ |
 
 ## À corriger
 
@@ -18,4 +18,4 @@ Vérification point par point des pages Connexion et Inscription, avant d’ajou
 
 ## Relu par
 
-Nom du camarade : ……
+Francky (page Connexion), le 30 novembre 2026.

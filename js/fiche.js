@@ -11,7 +11,7 @@ export function initialiserFiche() {
   const produit = trouverProduit(fiche.dataset.id);     // data-id → le produit dans les données
   if (!produit) return;
 
-    // Le prix vient des données, pas du HTML
+  // Le prix vient des données, pas du HTML
   const prix = fiche.querySelector('.prix-fiche data');
   if (prix) {
     prix.value = produit.prix;

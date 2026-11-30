@@ -1,8 +1,9 @@
 // Point d'entrée : données d'abord, puis panier, puis affichage
 import { produits, chargerProduits } from './produits.js';
+import { nombreProduits } from './outils.js';
 import { trierPar, lireTri } from './tri.js';
 import { afficherCatalogue } from './catalogue.js';
-import { panier, ajouter, CLE, recharger, initialiserPanier } from './panier.js';
+import { ajouter, CLE, recharger, initialiserPanier } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserMenu } from './menu.js';
 import { initialiserCarrousel } from './carrousel.js';
@@ -27,12 +28,6 @@ try {
 // 2. Le panier : seulement maintenant, il peut vérifier que chaque produit existe
 initialiserPanier();
 
-// Page Panier : 2 produits de test, seulement si le panier est vide
-if (document.querySelector('#lignes-panier') && panier.length === 0) {
-  ajouter('oxymetre');
-  ajouter('stethoscope');
-}
-
 // 3. L'affichage : chaque fonction vérifie elle-même si sa page est la bonne
 mettreAJourIcone();
 initialiserMenu();
@@ -55,7 +50,7 @@ const rafraichir = () => {
     : produits;
   const tri = choixTri ? choixTri.value : 'recommande';
   afficherCatalogue(liste, trierPar(choisis, tri));
-  if (nbProduits) nbProduits.textContent = `${choisis.length} produits`;
+  if (nbProduits) nbProduits.textContent = nombreProduits(choisis.length);
 };
 
 if (liste) {
@@ -67,17 +62,18 @@ if (liste) {
     });
   }
   if (caseDispo) caseDispo.addEventListener('change', rafraichir);
+  rafraichir();
+}
 
-  // Délégation : un seul écouteur sur la liste pour tous les boutons
-  liste.addEventListener('click', (event) => {
+// Délégation : un seul écouteur par liste, sur le catalogue ET sur les résultats de recherche
+document.querySelectorAll('#liste-produits, #resultats-produits').forEach((zone) => {
+  zone.addEventListener('click', (event) => {
     const bouton = event.target.closest('button[data-id]');
-    if (!bouton) return;
+    if (!bouton) return;                 // clic ailleurs : rien
     ajouter(bouton.dataset.id);
     mettreAJourIcone();
   });
-
-  rafraichir();
-}
+});
 
 // Un autre onglet a changé le panier → on relit et on redessine
 window.addEventListener('storage', (event) => {

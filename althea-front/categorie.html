@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez le catalogue de matériel médical Althea Systems.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Diagnostic · Althea Systems</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">
+      <img src="img/logo.svg" alt="Althea Systems, accueil" width="160" height="40">
+    </a>
+    <a class="panier" href="panier.html">Panier <span class="visually-hidden" id="nombre-panier">(0 article)</span></a>
+    <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal">Menu</button>
+
+    <form class="recherche" role="search" action="recherche.html" method="get">
+      <label for="q">Rechercher un produit</label>
+      <input id="q" name="q" type="search">
+      <button class="btn" type="submit">Rechercher</button>
+    </form>
+
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul class="liste-reset">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="categorie.html" aria-current="page">Catégories</a></li>
+        <li><a href="connexion.html">Se connecter</a></li>
+        <li><a href="inscription.html">S'inscrire</a></li>
+        <li><a href="cgu.html">CGU</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="a-propos.html">À propos d'Althea Systems</a></li>
+      </ul>
+      <p class="langues">
+        Langue :
+        <a href="index.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
+        <a href="en/index.html" lang="en" hreflang="en">English</a>
+        <a href="ar/index.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+      </p>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="bandeau-categorie">
+      <h1>Diagnostic médical</h1>
+      <p>Découvrez notre sélection d'équipements de diagnostic pour les professionnels de santé.</p>
+      <img src="img/diagnostic.jpg" alt="Équipements de diagnostic médical" width="800" height="350">
+    </section>
+
+    <nav class="ariane" aria-label="Fil d'Ariane">
+      <ol class="liste-reset">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="categorie.html" aria-current="page">Diagnostic</a></li>
+      </ol>
+    </nav>
+
+    <section class="catalogue" aria-labelledby="titre-catalogue">
+      <h2 id="titre-catalogue">Nos équipements de diagnostic</h2>
+
+      <div class="catalogue-commandes">
+        <label for="tri-catalogue">Trier les produits</label>
+        <select id="tri-catalogue" name="tri">
+          <option value="priorite">Produits prioritaires</option>
+          <option value="prix-asc">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="nom">Nom</option>
+        </select>
+
+        <label for="filtre-disponible">
+          <input id="filtre-disponible" type="checkbox">
+          Disponibles seulement
+        </label>
+      </div>
+
+      <p id="nombre-resultats" aria-live="polite"></p>
+
+      <ul id="liste-produits" class="produits liste-reset">
+        <!-- Les cartes produits sont créées par JavaScript. -->
+      </ul>
+
+      <nav class="pagination" aria-label="Pagination">
+        <a href="categorie.html" aria-current="page">1</a>
+        <a href="categorie.html?page=2">2</a>
+        <a href="categorie.html?page=2">Suivant</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales">
+      <h2>Informations légales</h2>
+      <ul class="liste-reset">
+        <li><a href="cgu.html">CGU</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Contact">
+      <h2>Contact</h2>
+      <ul class="liste-reset"><li><a href="contact.html">Nous contacter</a></li></ul>
+    </nav>
+    <nav aria-label="Réseaux sociaux">
+      <h2>Réseaux sociaux</h2>
+      <ul class="liste-reset">
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(nouvel onglet)</span></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden">(nouvel onglet)</span></a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Althea Systems</p>
+  </footer>
+</body>
+</html>

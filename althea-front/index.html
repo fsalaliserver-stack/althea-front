@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Althea Systems : matériel médical et équipements professionnels.">
+  <meta name="theme-color" content="#17221d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Althea Systems · Accueil</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">
+      <img src="img/logo.svg" alt="Althea Systems, accueil" width="160" height="40">
+    </a>
+
+    <a class="panier" href="panier.html">
+      Panier
+      <span class="visually-hidden" id="nombre-panier">(0 article)</span>
+    </a>
+
+    <button class="menu-bouton" type="button"
+      aria-expanded="true" aria-controls="menu-principal">
+      Menu
+    </button>
+
+    <form class="recherche" role="search" action="recherche.html" method="get">
+      <label for="q">Rechercher un produit</label>
+      <input id="q" name="q" type="search">
+      <button class="btn" type="submit">Rechercher</button>
+    </form>
+
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul class="liste-reset">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="categorie.html">Diagnostic</a></li>
+        <li><a href="connexion.html">Se connecter</a></li>
+        <li><a href="inscription.html">S'inscrire</a></li>
+        <li><a href="cgu.html">CGU</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="a-propos.html">À propos d'Althea Systems</a></li>
+      </ul>
+      <p class="langues">
+        Langue :
+        <a href="index.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
+        <a href="en/index.html" lang="en" hreflang="en">English</a>
+        <a href="ar/index.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+      </p>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>La technologie médicale au service de votre santé</h1>
+
+    <section class="carrousel" aria-label="À la une">
+      <ul id="une-defile" class="defile liste-reset" tabindex="0"
+        aria-label="À la une, faites défiler les trois présentations">
+        <li id="une-1" class="slide">
+          <picture>
+            <source media="(min-width: 48rem)" srcset="img/slide-1-large.jpg">
+            <img src="img/slide-1-carre.jpg"
+              alt="Présentation des équipements de diagnostic médical"
+              width="800" height="800" fetchpriority="high">
+          </picture>
+          <div class="slide-texte">
+            <h2>Équipements de diagnostic</h2>
+            <p>Des équipements fiables pour les professionnels de santé.</p>
+            <a href="categorie.html">Découvrir les produits</a>
+          </div>
+        </li>
+
+        <li id="une-2" class="slide">
+          <picture>
+            <source media="(min-width: 48rem)" srcset="img/slide-2-large.jpg">
+            <img src="img/slide-2-carre.jpg"
+              alt="Présentation du matériel de soins"
+              width="800" height="800" loading="lazy">
+          </picture>
+          <div class="slide-texte">
+            <h2>Matériel de soins</h2>
+            <p>Des solutions adaptées aux besoins des équipes médicales.</p>
+            <a href="categorie.html">Voir notre catalogue</a>
+          </div>
+        </li>
+
+        <li id="une-3" class="slide">
+          <picture>
+            <source media="(min-width: 48rem)" srcset="img/slide-3-large.jpg">
+            <img src="img/slide-3-carre.jpg"
+              alt="Présentation des consommables médicaux"
+              width="800" height="800" loading="lazy">
+          </picture>
+          <div class="slide-texte">
+            <h2>Consommables médicaux</h2>
+            <p>Retrouvez le matériel essentiel à votre activité.</p>
+            <a href="categorie.html">Explorer les catégories</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="commandes-carrousel">
+        <button class="btn" id="precedent" type="button" aria-label="Slide précédente">Précédent</button>
+        <button class="btn" id="suivant" type="button" aria-label="Slide suivante">Suivant</button>
+      </div>
+
+      <nav class="pastilles" aria-label="Choisir une slide">
+        <a href="#une-1" aria-current="true"><span class="visually-hidden">Slide 1</span></a>
+        <a href="#une-2"><span class="visually-hidden">Slide 2</span></a>
+        <a href="#une-3"><span class="visually-hidden">Slide 3</span></a>
+      </nav>
+    </section>
+
+    <p class="texte-fixe">
+      Althea Systems accompagne les professionnels de santé dans leur activité.
+      Nous sélectionnons des équipements médicaux fiables et adaptés à leurs besoins.
+    </p>
+
+    <section class="categories" aria-labelledby="titre-categories">
+      <h2 id="titre-categories">Nos catégories</h2>
+      <ul class="liste-reset grille">
+        <li>
+          <a href="categorie.html">
+            <img src="img/diagnostic.jpg" alt="" width="400" height="300" loading="lazy">
+            Diagnostic
+          </a>
+        </li>
+        <li>
+          <a href="categorie.html">
+            <img src="img/soins.jpg" alt="" width="400" height="300" loading="lazy">
+            Soins
+          </a>
+        </li>
+        <li>
+          <a href="categorie.html">
+            <img src="img/mobilier.jpg" alt="" width="400" height="300" loading="lazy">
+            Mobilier
+          </a>
+        </li>
+        <li>
+          <a href="categorie.html">
+            <img src="img/consommables.jpg" alt="" width="400" height="300" loading="lazy">
+            Consommables
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="top-produits" aria-labelledby="titre-top">
+      <h2 id="titre-top">Les Top Produits du moment</h2>
+      <ul class="produits liste-reset">
+        <li>
+          <article class="produit">
+            <img src="img/tensiometre.jpg" alt="Tensiomètre électronique de bras" width="400" height="300" loading="lazy">
+            <h3><a href="produit.html">Tensiomètre électronique de bras</a></h3>
+            <p class="prix"><data value="49.90">49,90 €</data></p>
+            <p class="stock">En stock</p>
+          </article>
+        </li>
+        <li>
+          <article class="produit">
+            <img src="img/stethoscope.jpg" alt="Stéthoscope médical" width="400" height="300" loading="lazy">
+            <h3><a href="produit.html">Stéthoscope médical</a></h3>
+            <p class="prix"><data value="35.90">35,90 €</data></p>
+            <p class="stock">En stock</p>
+          </article>
+        </li>
+        <li>
+          <article class="produit">
+            <img src="img/thermometre.jpg" alt="Thermomètre médical" width="400" height="300" loading="lazy">
+            <h3><a href="produit.html">Thermomètre médical</a></h3>
+            <p class="prix"><data value="19.90">19,90 €</data></p>
+            <p class="stock">En stock</p>
+          </article>
+        </li>
+        <li>
+          <article class="produit">
+            <img src="img/oxymetre.jpg" alt="Oxymètre de pouls" width="400" height="300" loading="lazy">
+            <h3><a href="produit.html">Oxymètre de pouls</a></h3>
+            <p class="prix"><data value="24.90">24,90 €</data></p>
+            <p class="stock stock-rupture">En rupture de stock</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales">
+      <h2>Informations légales</h2>
+      <ul class="liste-reset">
+        <li><a href="cgu.html">CGU</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Contact">
+      <h2>Contact</h2>
+      <ul class="liste-reset">
+        <li><a href="contact.html">Nous contacter</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Réseaux sociaux">
+      <h2>Réseaux sociaux</h2>
+      <ul class="liste-reset">
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(nouvel onglet)</span></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden">(nouvel onglet)</span></a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Althea Systems</p>
+  </footer>
+</body>
+</html>

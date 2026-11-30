@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez le tensiomètre électronique de bras Althea Systems.">
+    <title>Tensiomètre électronique - Althea Systems</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+
+<header class="entete">
+    <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="Althea Systems" width="150">
+    </a>
+
+    <button
+        class="menu-bouton"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="true"
+        aria-controls="menu-principal">
+        Menu
+    </button>
+
+    <nav id="menu-principal">
+        <a href="index.html">Accueil</a>
+        <a href="categorie.html">Diagnostic</a>
+        <a href="connexion.html">Se connecter</a>
+        <a href="inscription.html">S'inscrire</a>
+        <a href="panier.html">Panier (<span id="compteur-panier">0</span>)</a>
+    </nav>
+
+    <nav class="langues" aria-label="Choisir une langue">
+        <a href="produit.html" lang="fr" aria-current="true">Français</a>
+        <a href="en/produit.html" lang="en" hreflang="en">English</a>
+        <a href="ar/produit.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+    </nav>
+</header>
+
+<main class="conteneur">
+
+    <nav aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a>
+        <span aria-hidden="true"> / </span>
+        <a href="categorie.html">Diagnostic</a>
+        <span aria-hidden="true"> / </span>
+        <span>Tensiomètre</span>
+    </nav>
+
+    <article class="fiche-produit" data-id="tensiometre">
+
+        <div class="images-produit">
+            <img
+                src="img/tensiometre.jpg"
+                alt="Tensiomètre électronique de bras"
+                class="image-principale">
+
+            <div class="galerie-produit">
+                <img
+                    src="img/tensiometre-detail.jpg"
+                    alt="Détail de l'écran du tensiomètre">
+
+                <img
+                    src="img/tensiometre-brassard.jpg"
+                    alt="Brassard du tensiomètre">
+            </div>
+        </div>
+
+        <div class="informations-produit">
+
+            <p class="categorie-produit">Matériel de diagnostic</p>
+
+            <h1>Tensiomètre électronique de bras</h1>
+
+            <p class="description-produit">
+                Mesurez facilement votre tension artérielle grâce à ce
+                tensiomètre électronique de bras.
+                Il permet une lecture simple et rapide des mesures.
+            </p>
+
+            <p class="prix-produit">
+                49,90 €
+            </p>
+
+            <p class="stock-disponible">
+                En stock — 12 exemplaires disponibles
+            </p>
+
+            <form class="achat">
+
+                <label for="quantite">Quantité :</label>
+
+                <input
+                    type="number"
+                    id="quantite"
+                    name="quantite"
+                    min="1"
+                    max="12"
+                    value="1"
+                    required>
+
+                <button type="submit">
+                    Ajouter au panier
+                </button>
+
+                <p class="message-achat" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+    </article>
+
+    <section class="details-produit">
+        <h2>Caractéristiques techniques</h2>
+
+        <table>
+            <tbody>
+                <tr>
+                    <th scope="row">Type</th>
+                    <td>Tensiomètre électronique de bras</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Utilisation</th>
+                    <td>Mesure de la tension artérielle</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Affichage</th>
+                    <td>Écran numérique</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Alimentation</th>
+                    <td>Piles</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Disponibilité</th>
+                    <td>En stock</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="avis-clients">
+        <h2>Avis de nos clients</h2>
+
+        <p id="etat-avis" aria-live="polite">
+            Chargement des avis...
+        </p>
+
+        <ul id="liste-avis"></ul>
+    </section>
+
+    <section class="produits-associes">
+        <h2>Vous pourriez aussi aimer</h2>
+
+        <div class="grille-produits">
+
+            <article class="carte-produit">
+                <img src="img/stethoscope.jpg" alt="Stéthoscope médical">
+                <h3>Stéthoscope médical</h3>
+                <p>35,90 €</p>
+                <a href="produit.html">Découvrir</a>
+            </article>
+
+            <article class="carte-produit">
+                <img src="img/thermometre.jpg" alt="Thermomètre médical">
+                <h3>Thermomètre médical</h3>
+                <p>19,90 €</p>
+                <a href="categorie.html">Découvrir</a>
+            </article>
+
+            <article class="carte-produit">
+                <img src="img/oxymetre.jpg" alt="Oxymètre de pouls">
+                <h3>Oxymètre de pouls</h3>
+                <p>24,90 €</p>
+                <a href="categorie.html">Découvrir</a>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+
+    <div>
+        <h2>Althea Systems</h2>
+        <p>Votre matériel médical en toute simplicité.</p>
+    </div>
+
+    <div>
+        <h2>Informations</h2>
+        <a href="a-propos.html">À propos</a>
+        <a href="cgu.html">Conditions générales</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+
+    <div>
+        <h2>Besoin d'aide ?</h2>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html">Mon panier</a>
+    </div>
+
+</footer>
+
+</body>
+</html>

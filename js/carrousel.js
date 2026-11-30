@@ -10,8 +10,11 @@ export function initialiserCarrousel() {
   const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // sens : -1 = en arrière, 1 = en avant ; une largeur de zone = une slide
-  const defiler = (sens) =>
-    zone.scrollBy({ left: sens * zone.clientWidth, behavior: doux ? 'smooth' : 'auto' });
+  // En arabe (rtl), le défilement horizontal s'inverse : « Suivant » va vers la gauche
+  const defiler = (sens) => {
+    const rtl = getComputedStyle(zone).direction === 'rtl';
+    zone.scrollBy({ left: sens * (rtl ? -1 : 1) * zone.clientWidth, behavior: doux ? 'smooth' : 'auto' });
+  };
 
   if (precedent) precedent.addEventListener('click', () => defiler(-1));
   if (suivant) suivant.addEventListener('click', () => defiler(1));

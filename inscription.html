@@ -14,38 +14,38 @@
     <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
 
   <!-- En-tête : logo, panier, menu, recherche, navigation -->
   <header class="entete">
     <a class="logo" href="index.html">
       <img src="img/logo.svg" alt="Althea Systems, accueil" width="160" height="40">
     </a>
-    <a class="panier" href="panier.html">Panier
-      <span class="visually-hidden">(2 articles)</span>
+    <a class="panier" href="panier.html"><span data-i18n="panier">Panier</span>
+      <span class="visually-hidden">(0 article)</span>
     </a>
     <button class="menu-bouton" type="button"
       aria-expanded="true"
-      aria-controls="menu-principal">Menu</button>
+      aria-controls="menu-principal" data-i18n="menu">Menu</button>
     <form class="recherche" role="search" action="recherche.html" method="get">
-      <label for="q">Rechercher un produit</label>
+      <label for="q" data-i18n="recherche-label">Rechercher un produit</label>
       <input id="q" name="q" type="search">
-      <button type="submit">Rechercher</button>
+      <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
     </form>
-    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+    <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-label="menu-principal">
       <ul class="liste-reset">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="categorie.html">Diagnostic</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="a-propos.html">À propos d’Althea Systems</a></li>
-        <li><a href="connexion.html">Se connecter</a></li>
-        <li><a href="inscription.html" aria-current="page">S’inscrire</a></li>
+        <li><a href="index.html" data-i18n="nav-accueil">Accueil</a></li>
+        <li><a href="categorie.html" data-i18n="nav-diagnostic">Diagnostic</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d’Althea Systems</a></li>
+        <li><a href="connexion.html" data-i18n="nav-connexion">Se connecter</a></li>
+        <li><a href="inscription.html" aria-current="page" data-i18n="nav-inscription">S’inscrire</a></li>
       </ul>
 
-      <p class="langues">Langue :
-        <a href="inscription.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
-        <a href="en/inscription.html" lang="en" hreflang="en">English</a>
-        <a href="ar/inscription.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+      <p class="langues"><span data-i18n="langue">Langue :</span>
+        <a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+        <a href="?lang=en" lang="en" hreflang="en">English</a>
+        <a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
       </p>
     </nav>
   </header>
@@ -54,47 +54,65 @@
   <main id="contenu">
     <h1>Créer un compte</h1>
 
-    <form class="formulaire" action="inscription.html" method="post">
+    <form id="form-inscription" class="formulaire" action="inscription.html" method="post">
+      <!-- Résumé des erreurs : rempli par js/formulaires.js, reçoit le focus -->
+      <div class="resume-erreurs" tabindex="-1" hidden></div>
+
       <p>
         <label for="prenom">Prénom (obligatoire)</label>
         <input id="prenom" name="prenom" type="text"
-               autocomplete="given-name" required maxlength="50">
-        <span class="erreur">Écrivez votre prénom.</span>
+               autocomplete="given-name" required maxlength="50"
+               aria-describedby="erreur-prenom">
+        <span class="erreur" id="erreur-prenom"></span>
       </p>
       <p>
         <label for="nom">Nom (obligatoire)</label>
         <input id="nom" name="nom" type="text"
-               autocomplete="family-name" required maxlength="50">
-        <span class="erreur">Écrivez votre nom.</span>
+               autocomplete="family-name" required maxlength="50"
+               aria-describedby="erreur-nom">
+        <span class="erreur" id="erreur-nom"></span>
       </p>
       <p>
         <label for="email">Adresse e-mail (obligatoire)</label>
         <input id="email" name="email" type="email"
-               autocomplete="email" required maxlength="254">
-        <span class="erreur">Écrivez une adresse e-mail valide, par exemple nom@exemple.fr.</span>
+               autocomplete="email" required maxlength="254"
+               aria-describedby="erreur-email">
+        <span class="erreur" id="erreur-email"></span>
       </p>
-      <p>
+
+      <!-- Une ul ne va pas dans un p : le bloc du mot de passe est une div -->
+      <div class="champ">
         <label for="mdp">Mot de passe (obligatoire)</label>
         <input id="mdp" name="mdp" type="password"
-               autocomplete="new-password" required minlength="12"
-               aria-describedby="aide-mdp">
-        <span id="aide-mdp" class="aide">12 caractères au moins.</span>
-        <span class="erreur">Le mot de passe est trop court : 12 caractères au moins.</span>
-      </p>
+               autocomplete="new-password" required minlength="8"
+               aria-describedby="regles-mdp erreur-mdp">
+        <ul id="regles-mdp" class="regles liste-reset">
+          <li data-regle="regle-longueur">8 caractères ou plus<span class="visually-hidden"> (manquant)</span></li>
+          <li data-regle="regle-majuscule">une majuscule<span class="visually-hidden"> (manquant)</span></li>
+          <li data-regle="regle-minuscule">une minuscule<span class="visually-hidden"> (manquant)</span></li>
+          <li data-regle="regle-chiffre">un chiffre<span class="visually-hidden"> (manquant)</span></li>
+          <li data-regle="regle-special">un caractère spécial (!, ?, #…)<span class="visually-hidden"> (manquant)</span></li>
+        </ul>
+        <span class="erreur" id="erreur-mdp"></span>
+      </div>
+
       <p>
         <label for="mdp2">Confirmation du mot de passe (obligatoire)</label>
         <input id="mdp2" name="mdp2" type="password"
-               autocomplete="new-password" required minlength="12">
-        <span class="erreur">Écrivez à nouveau le même mot de passe.</span>
+               autocomplete="new-password" required minlength="8"
+               aria-describedby="erreur-mdp2">
+        <span class="erreur" id="erreur-mdp2"></span>
       </p>
       <p class="case">
-        <input id="cgu" name="cgu" type="checkbox" value="1" required>
+        <input id="cgu" name="cgu" type="checkbox" value="1" required
+               aria-describedby="erreur-cgu">
         <label for="cgu">J’accepte les <a href="cgu.html">conditions générales d’utilisation</a> (obligatoire)</label>
-        <span class="erreur">Acceptez les CGU pour créer votre compte.</span>
+        <span class="erreur" id="erreur-cgu"></span>
       </p>
       <p>
         <button class="btn" type="submit">Créer mon compte</button>
       </p>
+      <p class="message-formulaire" aria-live="polite"></p>
       <p>
         Déjà un compte ? <a href="connexion.html">Se connecter</a>
       </p>
@@ -105,20 +123,20 @@
   <footer class="pied">
     <nav aria-label="Informations légales">
       <ul class="liste-reset">
-        <li><a href="cgu.html">CGU</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="cgu.html" data-i18n="nav-cgu">CGU</a></li>
+        <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
       </ul>
     </nav>
     <nav aria-label="Contact">
       <ul class="liste-reset">
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="a-propos.html">À propos d’Althea Systems</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d’Althea Systems</a></li>
       </ul>
     </nav>
     <nav aria-label="Réseaux sociaux">
       <ul class="liste-reset">
-        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(nouvel onglet)</span></a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden">(nouvel onglet)</span></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
       </ul>
     </nav>
     <p>© 2026 Althea Systems</p>

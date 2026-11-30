@@ -81,3 +81,30 @@ Un seul fichier est relié aux pages : `js/main.js`, le point d'entrée. Il impo
 **La règle du tri** : les produits prioritaires en tête, les autres au milieu, les épuisés toujours à la fin, même dans le tri par prix.
 
 **La règle de sécurité** : une donnée s'écrit toujours avec `textContent`, jamais avec `innerHTML`. Toute valeur venue de l'adresse, d'un champ ou du stockage est vérifiée avant d'être utilisée. Voir `docs/securite.md` et `docs/tests-js.md`.
+
+## Jour 4 · Données, formulaires, langues, outils
+
+| Fichier | Rôle |
+|---------|------|
+| `js/produits.js` | Le catalogue lu dans `public/data/produits.json` avec `fetch`, chaque produit vérifié |
+| `js/chargement.js` | « Chargement… » pendant l’attente, un message clair et « Réessayer » en cas d’erreur |
+| `js/recherche.js` | Recherche avancée : facettes, ordre de correspondance (Levenshtein), tris dans les deux sens |
+| `js/validation.js` | Les règles des formulaires (nom, e-mail, 5 règles du mot de passe) |
+| `js/formulaires.js` | Messages à côté de chaque champ, résumé des erreurs, connexion simulée |
+| `js/langue.js` | Français, anglais, arabe (de droite à gauche) : `t()`, `tn()`, `Intl` |
+
+## Installation
+
+Prérequis : Node.js 20.19 ou plus, Git.
+
+    git clone https://github.com/fsalaliserver-stack/althea-front.git
+    cd althea-front
+    git switch faezeh/recette
+    npm install
+    npm run dev        # serveur de développement : http://localhost:5173/
+    npm run build      # site final dans dist/
+    npm run preview    # tester le site final
+
+Les tests se lancent en développement : `http://localhost:5173/categorie.html?tests` (la console doit afficher « Tests : 31 / 31 réussis »).
+
+Les fichiers lus par `fetch` (données, traductions) et les images sont dans `public/`. Langues : `?lang=fr`, `?lang=en`, `?lang=ar`.

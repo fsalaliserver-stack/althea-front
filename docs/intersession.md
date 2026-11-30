@@ -14,7 +14,7 @@ Vérification point par point des pages Connexion et Inscription, avant d’ajou
 
 ## À corriger
 
-- Mot de passe : `minlength="12"` devient 8 caractères avec 5 règles (cahier des charges § X), à l’étape 10.
+- Mot de passe : `minlength="12"` devient 8 caractères avec 5 règles (cahier des charges § X), à l’étape 10. Fait.
 
 ## Relu par
 

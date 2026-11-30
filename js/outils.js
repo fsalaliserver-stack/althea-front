@@ -1,7 +1,15 @@
+// Petites fonctions utiles partout
+import { locale } from './langue.js';
 
-// 89.9 → "89,90 €"
-export const formaterPrix = (prix) =>
-  `${prix.toFixed(2).replace('.', ',')} €`;
+// 89.9 → « 89,90 € » en français, « €89.90 » en anglais : Intl suit la langue
+export const formaterPrix = (prix, langue) =>
+  new Intl.NumberFormat(locale(langue), { style: 'currency', currency: 'EUR' }).format(prix);
 
-// « 1 produit », « 2 produits » : le « s » seulement à partir de 2
-export const nombreProduits = (n) => `${n} produit${n > 1 ? 's' : ''}`;
+// Attend une pause de « delai » ms avant d'appeler la fonction (pas un calcul à chaque lettre)
+export const attendre = (fonction, delai) => {
+  let minuteur;
+  return (...valeurs) => {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => fonction(...valeurs), delai);
+  };
+};

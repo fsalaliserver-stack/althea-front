@@ -69,5 +69,6 @@
   "regle-ok": "(تم)",
   "regle-manque": "(ناقص)",
   "erreur-mdp": "يجب أن تحتوي كلمة المرور أيضًا على: {manque}.",
-  "mdp-oublie": "نسيت كلمة المرور؟"
+  "mdp-oublie": "نسيت كلمة المرور؟",
+  "sous-total": "المجموع الفرعي: {prix}"
 }

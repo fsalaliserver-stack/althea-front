@@ -26,6 +26,13 @@
 
 **La règle** : une donnée s'écrit toujours avec `textContent`, jamais avec `innerHTML`. Les caractères `<` et `>` restent du texte.
 
-**Le test** : le produit `gants-nitrile` dans `js/produits.js` a un nom piégé (`<img src="x" onerror="alert(1)">`). Avec `textContent`, le nom s'affiche en entier. Si quelqu'un remet `innerHTML`, une image cassée apparaît et la CSP signale l'erreur dans la console.
+**Le test** : le produit `gants` dans `public/data/produits.json` a un nom piégé (`<img src="x" onerror="alert(1)">`). Avec `textContent`, le nom s'affiche en entier. Si quelqu'un remet `innerHTML`, une image cassée apparaît et la CSP signale l'erreur dans la console.
 
 **Deuxième protection** : la CSP (`default-src 'self'`) bloque aussi les scripts écrits dans le HTML, comme `onerror="..."`.
+## Formulaires : ce que le navigateur ne protège pas
+
+La validation dans le navigateur aide le client ; seul le serveur protège. `required` et `novalidate` se retirent dans l’inspecteur, et le JavaScript peut être désactivé.
+
+À la connexion, le message d’échec reste vague (« E-mail ou mot de passe incorrect. ») pour ne jamais dire si une adresse existe, et le mot de passe est effacé.
+
+On ne garde jamais dans le navigateur : carte bancaire, mot de passe, donnée personnelle. `localStorage` contient seulement `althea-panier` (id et quantité) et `althea-langue`. Un test le vérifie.

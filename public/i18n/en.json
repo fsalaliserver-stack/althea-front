@@ -65,5 +65,6 @@
   "regle-ok": "(done)",
   "regle-manque": "(missing)",
   "erreur-mdp": "The password still needs: {manque}.",
-  "mdp-oublie": "Forgot your password?"
+  "mdp-oublie": "Forgot your password?",
+  "sous-total": "Subtotal: {prix}"
 }

@@ -28,7 +28,6 @@ export function initialiserPanier() {
   recharger();
 }
 
-
 // Ajoute 1 exemplaire : +1 si le produit est déjà là, sinon nouvelle ligne
 export function ajouter(id) {
   const ligne = panier.find((l) => l.id === id);

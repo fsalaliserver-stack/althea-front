@@ -65,5 +65,6 @@
   "regle-ok": "(fait)",
   "regle-manque": "(manquant)",
   "erreur-mdp": "Le mot de passe doit encore contenir : {manque}.",
-  "mdp-oublie": "Mot de passe oublié ?"
+  "mdp-oublie": "Mot de passe oublié ?",
+  "sous-total": "Sous-total : {prix}"
 }

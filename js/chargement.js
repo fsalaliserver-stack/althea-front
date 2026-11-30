@@ -1,12 +1,12 @@
 // Indicateur de chargement et message d'erreur, en haut du contenu
-import { MESSAGES } from './messages.js';
+import { t } from './langue.js';
 
 // Affiche « Chargement… » ; renvoie une fonction qui l'enlève
 export function montrerChargement(zone = document.querySelector('main')) {
   const etat = document.createElement('p');
   etat.className = 'etat-chargement';
   etat.setAttribute('role', 'status');               // le lecteur d'écran l'annonce
-  etat.textContent = MESSAGES.chargement;
+  etat.textContent = t('chargement');
   zone.setAttribute('aria-busy', 'true');
   zone.prepend(etat);
   return () => { etat.remove(); zone.removeAttribute('aria-busy'); };
@@ -19,12 +19,13 @@ export function montrerErreurDonnees(erreur, zone = document.querySelector('main
   alerte.setAttribute('role', 'alert');              // annoncé tout de suite
 
   const texte = document.createElement('p');
-  texte.textContent = MESSAGES[`donnees-${erreur.type}`] ?? MESSAGES['donnees-serveur'];
+  const types = ['absent', 'reseau', 'format', 'serveur'];                 // liste blanche
+  texte.textContent = t(`donnees-${types.includes(erreur.type) ? erreur.type : 'serveur'}`);
 
   const bouton = document.createElement('button');
   bouton.type = 'button';
   bouton.className = 'btn';
-  bouton.textContent = MESSAGES.reessayer;
+  bouton.textContent = t('reessayer');
   bouton.addEventListener('click', () => location.reload());
 
   alerte.append(texte, bouton);

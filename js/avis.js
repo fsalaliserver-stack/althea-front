@@ -1,4 +1,5 @@
 // Avis clients : chargés avec fetch, vérifiés, écrits avec textContent
+import { t, tn, locale } from './langue.js';
 export async function chargerAvis() {
   const fiche = document.querySelector('.fiche');
   const liste = document.querySelector('#liste-avis');
@@ -21,14 +22,17 @@ export async function chargerAvis() {
 
     // Résumé : nombre d'avis et note moyenne
     if (avis.length === 0) {
-      etat.textContent = 'Aucun avis pour ce produit.';
+      etat.textContent = t('avis-aucun');
     } else {
       const moyenne = avis.reduce((s, a) => s + a.note, 0) / avis.length;
-      etat.textContent = `${avis.length} avis · note moyenne ${moyenne.toFixed(1).replace('.', ',')} sur 5`;
+      etat.textContent = t('avis-resume', {
+        nombre: tn('avis', avis.length),
+        moyenne: new Intl.NumberFormat(locale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(moyenne),
+      });
     }
   } catch (erreur) {
     console.error(erreur);                             // pour le développeur
-    etat.textContent = 'Les avis ne sont pas disponibles pour le moment.';   // pour le client
+    etat.textContent = t('avis-erreur');   // pour le client
   }
 }
 
@@ -45,7 +49,7 @@ function creerAvis({ auteur, note, texte }) {
 
   const noteTexte = document.createElement('span');
   noteTexte.className = 'visually-hidden';
-  noteTexte.textContent = `${note} sur 5`;
+  noteTexte.textContent = t('sur-5', { n: note });
 
   const p = document.createElement('p');
   p.textContent = texte;

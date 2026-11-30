@@ -1,5 +1,6 @@
 // Création des cartes produit, sans innerHTML (règle de sécurité n° 1)
 import { formaterPrix } from './outils.js';
+import { t } from './langue.js';
 
 export function creerCarte({ id, nom, prix, stock }) {
   // li > article.produit
@@ -35,9 +36,9 @@ export function creerCarte({ id, nom, prix, stock }) {
   pStock.className = 'stock';
   if (stock === 0) {
     pStock.classList.add('stock-rupture');
-    pStock.textContent = 'En rupture de stock';
+    pStock.textContent = t('rupture');
   } else {
-    pStock.textContent = 'En stock';
+    pStock.textContent = t('en-stock');
   }
 
   // Bouton « Ajouter au panier » : data-id garde l'id du produit
@@ -47,9 +48,9 @@ export function creerCarte({ id, nom, prix, stock }) {
   bouton.dataset.id = id;
   if (stock === 0) {
     bouton.disabled = true;
-    bouton.textContent = 'Indisponible';
+    bouton.textContent = t('indisponible');
   } else {
-    bouton.textContent = 'Ajouter au panier';
+    bouton.textContent = t('ajouter-panier');
   }
 
 

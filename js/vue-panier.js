@@ -3,6 +3,7 @@ import { panier, changerQuantite, supprimer, calculerTotal } from './panier.js';
 import { trouverProduit } from './produits.js';
 import { formaterPrix } from './outils.js';
 import { mettreAJourIcone } from './icone-panier.js';
+import { t } from './langue.js';
 
 // Une ligne : nom, quantité (avec son label), sous-total, bouton Supprimer
 function creerLigne({ id, quantite }) {
@@ -18,7 +19,7 @@ function creerLigne({ id, quantite }) {
 
   const label = document.createElement('label');
   label.htmlFor = `qte-${id}`;
-  label.textContent = 'Quantité';
+  label.textContent = t('quantite');
 
   const champ = document.createElement('input');
   champ.id = `qte-${id}`;
@@ -29,13 +30,13 @@ function creerLigne({ id, quantite }) {
 
   const sousTotal = document.createElement('p');
   sousTotal.className = 'sous-total';
-  sousTotal.textContent = `Sous-total : ${formaterPrix(produit.prix * quantite)}`;
+  sousTotal.textContent = t('sous-total', { prix: formaterPrix(produit.prix * quantite) });
 
   const bouton = document.createElement('button');
   bouton.type = 'button';
   bouton.className = 'supprimer';
-  bouton.textContent = 'Supprimer';
-  bouton.setAttribute('aria-label', `Supprimer ${produit.nom}`);   // sinon : « Supprimer, Supprimer… »
+  bouton.textContent = t('supprimer');
+  bouton.setAttribute('aria-label', t('supprimer-nom', { nom: produit.nom }));   // sinon : « Supprimer, Supprimer… »
 
   li.append(nom, label, champ, sousTotal, bouton);
   return li;

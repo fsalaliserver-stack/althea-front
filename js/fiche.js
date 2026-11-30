@@ -3,6 +3,7 @@ import { trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { formaterPrix } from './outils.js';
+import { t } from './langue.js';
 
 export function initialiserFiche() {
   const fiche = document.querySelector('.fiche');
@@ -27,14 +28,14 @@ export function initialiserFiche() {
   // Étape 18 : le stock vient des données, la page suit
   if (produit.stock === 0) {
     stock.classList.add('stock-rupture');
-    stock.textContent = 'Disponibilité : en rupture de stock';
+    stock.textContent = t('dispo-rupture');
     bouton.disabled = true;
     champ.disabled = true;
-    bouton.textContent = 'En rupture de stock';
+    bouton.textContent = t('rupture');
     return;
   }
   stock.classList.remove('stock-rupture');
-  stock.textContent = 'Disponibilité : en stock';
+  stock.textContent = t('dispo-stock');
 
   // Étape 19 : envoi du formulaire, géré en JavaScript
   form.addEventListener('submit', (event) => {
@@ -42,13 +43,13 @@ export function initialiserFiche() {
     const quantite = Number(champ.value);               // texte → nombre
 
     if (!Number.isInteger(quantite) || quantite < 1 || quantite > 10) {
-      message.textContent = 'Choisissez une quantité entre 1 et 10.';
+      message.textContent = t('achat-quantite');
       champ.focus();
       return;                                           // on refuse, et on s'arrête
     }
 
     for (let i = 0; i < quantite; i++) ajouter(produit.id);   // n fois la même règle
-    message.textContent = `${quantite} × ${produit.nom} ajouté au panier.`;
+    message.textContent = t('achat-ok', { quantite, nom: produit.nom });
     mettreAJourIcone();
   });
 }

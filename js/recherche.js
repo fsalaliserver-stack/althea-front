@@ -1,7 +1,8 @@
 // js/recherche.js · recherche et filtres, tout vient de l'adresse (jamais crue sur parole)
 import { produits } from './produits.js';
 import { afficherCatalogue } from './catalogue.js';
-import { trierPar, trierCatalogue } from './tri.js';
+import { trierCatalogue } from './tri.js';
+import { attendre } from './outils.js';
 
 // Listes blanches : les seules valeurs acceptées venant de l'adresse
 const CATEGORIES = ['diagnostic', 'soins', 'mobilier', 'consommables'];
@@ -78,11 +79,10 @@ const COMPARER = {
   disponibilite: (a, b) => Number(b.stock > 0) - Number(a.stock > 0),   // en stock d'abord
 };
 
-
 // Garde les produits qui passent TOUTES les facettes, classés par rang (titre, puis description),
 // puis dans l'ordre du catalogue à égalité (le tri de JavaScript est stable)
 export function chercher(liste, c) {
-  return trierCatalogue(liste)
+  const classes = trierCatalogue(liste)
     .map((p) => ({
       p,
       rangTitre: correspondance(p.nom, c.titre),
@@ -100,27 +100,38 @@ export function chercher(liste, c) {
             normaliser(texteCaracteristique(x)).includes(normaliser(c.caracteristique)))))
     .sort((a, b) => a.rangTitre - b.rangTitre || a.rangDescription - b.rangDescription)
     .map(({ p }) => p);
+
+  // Pertinence : on garde l'ordre de correspondance. Autre tri : × -1 pour décroissant.
+  if (c.tri === 'pertinence') return classes;
+  const sens = c.ordre === 'desc' ? -1 : 1;
+  return [...classes].sort((a, b) => sens * COMPARER[c.tri](a, b));
 }
 
-// Pont provisoire vers tri.js (le tri complet dans les deux sens arrive à l'étape 7)
-const nomDuTri = ({ tri, ordre }) =>
-  tri === 'prix' ? `prix-${ordre === 'desc' ? 'decroissant' : 'croissant'}` : 'recommande';
-
-export function initialiserRecherche() {
+// Cherche, affiche, et vérifie la promesse du cahier des charges : moins de 100 ms
+export function afficherResultats(criteres) {
   const resultats = document.querySelector('#resultats-produits');
   if (!resultats) return;
 
-  const criteres = lireCriteres(new URLSearchParams(location.search));
-  const classes = chercher(produits, criteres);
-  // Pertinence : on garde l'ordre de correspondance. Autre tri : on retrie.
-  const trouves = criteres.tri === 'pertinence' ? classes : trierPar(classes, nomDuTri(criteres));
+  const debut = performance.now();
+  const trouves = chercher(produits, criteres);
+  const duree = performance.now() - debut;
+  console.info(`Recherche effectuée en ${duree.toFixed(2)} ms`);
+  if (duree > 100) console.warn(`Recherche trop lente : ${duree.toFixed(0)} ms (limite : 100 ms)`);
+
   afficherCatalogue(resultats, trouves);
 
   const nb = `${trouves.length} produit${trouves.length > 1 ? 's' : ''}`;
   document.querySelector('#titre-resultats').textContent =
     criteres.titre ? `Résultats pour « ${criteres.titre} » : ${nb}` : `Résultats : ${nb}`;
-
   document.querySelector('#aucun-resultat').hidden = trouves.length > 0;
+
+}
+
+export function initialiserRecherche() {
+  if (!document.querySelector('#resultats-produits')) return;
+
+  const criteres = lireCriteres(new URLSearchParams(location.search));
+  afficherResultats(criteres);
 
   const pagination = document.querySelector('.pagination');
   if (pagination) pagination.hidden = true;
@@ -146,4 +157,11 @@ export function initialiserRecherche() {
   formulaire.querySelectorAll('input[name="categorie[]"]').forEach((c) => {
     c.checked = criteres.categories.includes(c.value);
   });
+
+  // Chercher pendant la frappe : 200 ms de pause, sans recharger la page (le focus reste dans le champ)
+  formulaire.elements.titre?.addEventListener('input', attendre(() => {
+    const params = new URLSearchParams(new FormData(formulaire));
+    history.replaceState(null, '', `?${params}`);
+    afficherResultats(lireCriteres(params));
+  }, 200));
 }

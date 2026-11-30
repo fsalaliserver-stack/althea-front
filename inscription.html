@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -51,46 +52,59 @@
   </header>
 
   <main id="contenu">
-        <h1>Créer un compte</h1>
+    <h1>Créer un compte</h1>
 
     <form class="formulaire" action="inscription.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" role="alert" hidden></div>
+
       <p>
         <label for="prenom">Prénom (obligatoire)</label>
         <input id="prenom" name="prenom" type="text"
-               autocomplete="given-name" required maxlength="50">
-        <span class="erreur">Écrivez votre prénom, 50 caractères au plus.</span>
+               autocomplete="given-name" required maxlength="50"
+               aria-describedby="erreur-prenom">
+        <span class="erreur" id="erreur-prenom">Écrivez votre prénom, 50 caractères au plus.</span>
       </p>
+
       <p>
         <label for="nom">Nom (obligatoire)</label>
         <input id="nom" name="nom" type="text"
-               autocomplete="family-name" required maxlength="50">
-        <span class="erreur">Écrivez votre nom, 50 caractères au plus.</span>
+               autocomplete="family-name" required maxlength="50"
+               aria-describedby="erreur-nom">
+        <span class="erreur" id="erreur-nom">Écrivez votre nom, 50 caractères au plus.</span>
       </p>
+
       <p>
         <label for="courriel">Adresse e-mail (obligatoire)</label>
         <input id="courriel" name="courriel" type="email"
-               autocomplete="email" required maxlength="254">
-        <span class="erreur">Écrivez une adresse e-mail valide.</span>
+               autocomplete="email" required maxlength="254"
+               aria-describedby="erreur-courriel">
+        <span class="erreur" id="erreur-courriel">Écrivez une adresse e-mail valide.</span>
       </p>
+
       <p>
         <label for="mdp">Mot de passe (obligatoire)</label>
         <input id="mdp" name="mdp" type="password"
                autocomplete="new-password" required minlength="12"
-               aria-describedby="aide-mdp">
-        <span id="aide-mdp" class="aide">12 caractères au moins.</span>
-        <span class="erreur">Le mot de passe doit faire 12 caractères au moins.</span>
+               aria-describedby="aide-mdp erreur-mdp">
+        <span id="aide-mdp" class="aide">12 caractères au moins, avec une majuscule, une minuscule, un chiffre et un caractère spécial.</span>
+        <span class="erreur" id="erreur-mdp">Le mot de passe ne respecte pas les règles indiquées.</span>
       </p>
+
       <p>
         <label for="mdp2">Confirmation du mot de passe (obligatoire)</label>
         <input id="mdp2" name="mdp2" type="password"
-               autocomplete="new-password" required minlength="12">
-        <span class="erreur">Écrivez à nouveau le même mot de passe.</span>
+               autocomplete="new-password" required minlength="12"
+               aria-describedby="erreur-mdp2">
+        <span class="erreur" id="erreur-mdp2">Écrivez à nouveau le même mot de passe.</span>
       </p>
+
       <p>
-        <input id="cgu" name="cgu" type="checkbox" required>
+        <input id="cgu" name="cgu" type="checkbox" required
+               aria-describedby="erreur-cgu">
         <label for="cgu">J'accepte les <a href="cgu.html">CGU</a> (obligatoire)</label>
-        <span class="erreur">Vous devez accepter les CGU pour continuer.</span>
+        <span class="erreur" id="erreur-cgu">Vous devez accepter les CGU pour continuer.</span>
       </p>
+
       <button class="btn" type="submit">Créer mon compte</button>
     </form>
   </main>

@@ -31,7 +31,6 @@
     <form class="recherche" role="search" action="recherche.html" method="get">
       <label for="q">Rechercher un produit</label>
       <input id="q" name="q" type="search">
-      <input type="checkbox" id="f-dispo" name="disponible" value="oui">
       <button type="submit">Rechercher</button>
     </form>
     <nav id="menu-principal" class="menu" aria-label="Menu principal">
@@ -60,7 +59,7 @@
       <form class="facettes" action="recherche.html" method="get">
         <p>
           <label for="f-nom">Nom</label>
-          <input id="f-nom" name="nom" type="search">
+          <input id="f-nom" name="titre" type="search">
         </p>
         <p>
           <label for="f-description">Description</label>
@@ -96,19 +95,27 @@
         </fieldset>
 
         <p>
-          <input id="f-dispo" type="checkbox" name="disponibles" value="1">
+          <input id="f-dispo" type="checkbox" name="dispo" value="oui">
           <label for="f-dispo">Disponibles seulement</label>
         </p>
 
-        <p>
-          <label for="f-tri">Trier par</label>
-          <select id="f-tri" name="tri">
-            <option value="prix-croissant">Prix croissant</option>
-            <option value="prix-decroissant">Prix décroissant</option>
-            <option value="nouveaute">Nouveauté</option>
-            <option value="disponibilite">Disponibilité</option>
-          </select>
-        </p>
+       <p>
+  <label for="f-tri">Trier par</label>
+  <select id="f-tri" name="tri">
+    <option value="pertinence">Pertinence</option>
+    <option value="prix">Prix</option>
+    <option value="nouveaute">Nouveauté</option>
+    <option value="disponibilite">Disponibilité</option>
+  </select>
+</p>
+
+<p>
+  <label for="f-ordre">Ordre</label>
+  <select id="f-ordre" name="ordre">
+    <option value="asc">Croissant</option>
+    <option value="desc">Décroissant</option>
+  </select>
+</p>
 
         <button class="btn" type="submit">Rechercher</button>
       </form>

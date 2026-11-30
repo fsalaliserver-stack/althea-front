@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -51,23 +52,31 @@
   </header>
 
   <main id="contenu">
-        <h1>Se connecter</h1>
+    <h1>Se connecter</h1>
 
     <form class="formulaire" action="connexion.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" role="alert" hidden></div>
+
       <p>
         <label for="courriel">Adresse e-mail (obligatoire)</label>
         <input id="courriel" name="courriel" type="email"
-               autocomplete="email" required maxlength="254">
-        <span class="erreur">Écrivez une adresse e-mail valide.</span>
+               autocomplete="email" required maxlength="254"
+               aria-describedby="erreur-courriel">
+        <span class="erreur" id="erreur-courriel">Écrivez une adresse e-mail valide.</span>
       </p>
+
       <p>
         <label for="mdp">Mot de passe (obligatoire)</label>
         <input id="mdp" name="mdp" type="password"
-               autocomplete="current-password" required>
-        <span class="erreur">Écrivez votre mot de passe.</span>
+               autocomplete="current-password" required
+               aria-describedby="erreur-mdp">
+        <span class="erreur" id="erreur-mdp">Écrivez votre mot de passe.</span>
       </p>
+
       <p><a href="mot-de-passe-oublie.html">Mot de passe oublié ?</a></p>
+
       <button class="btn" type="submit">Se connecter</button>
+
       <p>Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
     </form>
   </main>

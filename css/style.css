@@ -508,6 +508,25 @@ main {
   display: none;
   color: var(--couleur-alerte);
 }
+.formulaire .champ-invalide .erreur {
+  display: block;
+}
+.formulaire input[aria-invalid="true"] {
+  border-color: var(--couleur-alerte);
+  border-width: 2px;
+}
+.resume-erreurs {
+  padding: var(--espace);
+  border: 2px solid var(--couleur-alerte);
+  border-radius: var(--rayon);
+}
+.resume-erreurs a {
+  color: inherit;
+}
+.confirmation-formulaire {
+  padding: var(--espace);
+  border-inline-start: 4px solid var(--couleur-primaire);
+}
 .formulaire input:user-invalid {
   border-color: var(--couleur-alerte);
   border-width: 2px;

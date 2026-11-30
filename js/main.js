@@ -12,6 +12,7 @@ import { initialiserRecherche } from './recherche.js';
 import { afficherPanier, initialiserPanier as initialiserVuePanier } from './vue-panier.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 import { lancerTests } from './tests.js';
+import { initialiserFormulaires } from './formulaire.js';
 
 // 1. Les données d'abord : tout le reste en dépend
 const fin = montrerChargement();
@@ -75,6 +76,7 @@ initialiserFiche();
 chargerAvis();
 initialiserRecherche();
 initialiserVuePanier();   // la page Panier (alias de vue-panier.js)
+initialiserFormulaires();
 mettreAJourIcone();
 
 // Un autre onglet a modifié le panier : on se met à jour

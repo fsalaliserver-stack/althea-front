@@ -2,6 +2,7 @@
 import { trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
+import { formaterPrix } from './outils.js';
 
 export function initialiserFiche() {
   const fiche = document.querySelector('.fiche');
@@ -14,6 +15,12 @@ export function initialiserFiche() {
   const champ = formulaire.querySelector('#quantite');
   const bouton = formulaire.querySelector('button');
   const message = formulaire.querySelector('.message-achat');
+  const prix = fiche.querySelector('.prix-fiche data');
+
+  if (prix) {
+    prix.value = String(produit.prix);
+    prix.textContent = formaterPrix(produit.prix);
+  }
 
   const epuise = produit.stock === 0;
   champ.disabled = epuise;

@@ -10,7 +10,7 @@ export function mettreAJourIcone() {
 
   panier.classList.toggle('a-des-articles', nombre > 0);
 
-  const texte = panier.querySelector('.sr-only');
+  const texte = panier.querySelector('.visually-hidden');
 
   if (texte) {
     texte.textContent = `(${nombre} article${nombre > 1 ? 's' : ''})`;

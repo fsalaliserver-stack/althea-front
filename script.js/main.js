@@ -4,7 +4,7 @@ import { trierCatalogue, trierPar, lireTri } from "./tri.js";
 import { afficherCatalogue, initialiserAjoutCatalogue } from "./catalogue.js";
 
 import { initialiserMenu } from "./menu.js";
-import { initialiserCarrousel } from "./carrousel.js";
+ialthea-frontmport { initialiserCarrousel } from "./carrousel.js";
 import { initialiserFiche } from "./fiche.js";
 import { chargerAvis } from "./avis.js";
 import { initialiserRecherche } from "./recherche.js";

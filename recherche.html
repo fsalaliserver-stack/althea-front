@@ -61,8 +61,8 @@
         <h2>Filtrer</h2>
 
         <p>
-          <label for="f-nom">Nom du produit</label>
-          <input id="f-nom" name="nom" type="search">
+          <label for="f-titre">Titre du produit</label>
+          <input id="f-titre" name="titre" type="search">
         </p>
         <p>
           <label for="f-description">Description</label>
@@ -112,11 +112,19 @@
 
         <p>
           <label for="f-tri">Trier par</label>
-          <!-- Les valeurs sont celles de la liste blanche TRIS (js/tri.js) -->
+          <!-- Les valeurs sont celles de la liste blanche TRIS (js/recherche.js) -->
           <select id="f-tri" name="tri">
-            <option value="recommande">Recommandé</option>
-            <option value="prix-croissant">Prix croissant</option>
-            <option value="prix-decroissant">Prix décroissant</option>
+            <option value="pertinence">Pertinence</option>
+            <option value="prix">Prix</option>
+            <option value="nouveaute">Nouveauté</option>
+            <option value="disponibilite">Disponibilité</option>
+          </select>
+        </p>
+        <p>
+          <label for="f-ordre">Ordre</label>
+          <select id="f-ordre" name="ordre">
+            <option value="asc">Croissant</option>
+            <option value="desc">Décroissant</option>
           </select>
         </p>
 

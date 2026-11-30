@@ -1,10 +1,7 @@
 [
-  { "produit": "tensiometre", "auteur": "Dr Martin", "note": 5, "texte": "Mesures fiables, très simple à utiliser au cabinet." },
-  { "produit": "tensiometre", "auteur": "Claire L.", "note": 4, "texte": "Bon appareil, le brassard est un peu juste pour les grands bras." },
-  { "produit": "tensiometre", "auteur": "<b>Pirate</b>", "note": 3, "texte": "<img src=\"x\" onerror=\"alert(1)\">" },
-  { "produit": "tensiometre", "auteur": "Note truquée", "note": 50, "texte": "Cette note est impossible." },
-  { "produit": "oxymetre", "auteur": "Inès B.", "note": 5, "texte": "Lecture rapide et écran lisible." }
+  { "produit": "tensiometre-bras", "auteur": "Dr Camille B.", "note": 5, "texte": "Mesures fiables, brassard confortable. Je l'utilise tous les jours au cabinet." },
+  { "produit": "tensiometre-bras", "auteur": "Infirmier libéral", "note": 4, "texte": "Très bien, mais l'étui pourrait être plus solide." },
+  { "produit": "tensiometre-bras", "auteur": "Pirate <img src=x onerror=alert('XSS')>", "note": 1, "texte": "<b>Avis piégé</b> : ce texte doit s'afficher tel quel, sans gras." },
+  { "produit": "tensiometre-bras", "auteur": "Note trafiquée", "note": 50, "texte": "Cet avis doit être ignoré : la note n'est pas entre 1 et 5." },
+  { "produit": "oxymetre", "auteur": "Maison de santé", "note": 5, "texte": "Lecture rapide, écran lisible." }
 ]
-
-
-

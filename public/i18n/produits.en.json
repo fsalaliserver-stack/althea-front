@@ -1,0 +1,74 @@
+{
+  "tensiometre-bras": {
+    "nom": "Electronic upper-arm blood pressure monitor",
+    "description": "Automatic blood pressure monitor for practices and home visits. Reading in 30 seconds, irregular heartbeat detection.",
+    "caracteristiques": [
+      "Cuff 22 to 42 cm",
+      "Memory 2 × 60 readings",
+      "4 AA batteries or mains"
+    ]
+  },
+  "oxymetre": {
+    "nom": "Fingertip pulse oximeter",
+    "description": "Measures blood oxygen saturation and pulse in a few seconds, with a readable OLED screen.",
+    "caracteristiques": [
+      "OLED screen",
+      "2 AAA batteries",
+      "Automatic shut-off"
+    ]
+  },
+  "stethoscope": {
+    "nom": "Dual-head stethoscope",
+    "description": "Stethoscope for adults and children, dual-frequency diaphragm, latex-free tubing.",
+    "caracteristiques": [
+      "Latex-free",
+      "Dual-frequency diaphragm",
+      "Length 72 cm"
+    ]
+  },
+  "thermometre": {
+    "nom": "Non-contact forehead thermometer",
+    "description": "Non-contact temperature reading in one second, fever alarm.",
+    "caracteristiques": [
+      "Infrared",
+      "Memory 32 readings",
+      "Fever alarm"
+    ]
+  },
+  "otoscope": {
+    "nom": "LED otoscope",
+    "description": "Ear canal examination with cool LED lighting, 10 specula included.",
+    "caracteristiques": [
+      "LED lighting",
+      "Magnification × 3",
+      "10 specula"
+    ]
+  },
+  "poignet": {
+    "nom": "Wrist blood pressure monitor",
+    "description": "Compact monitor for home follow-up, with a correct-position indicator.",
+    "caracteristiques": [
+      "Wrist circumference 13.5 to 21.5 cm",
+      "Memory 2 × 90 readings",
+      "2 AAA batteries"
+    ]
+  },
+  "brassard": {
+    "nom": "Large cuff 32-52 cm",
+    "description": "Replacement cuff for larger arms, compatible with our upper-arm blood pressure monitor.",
+    "caracteristiques": [
+      "Arm circumference 32 to 52 cm",
+      "Washable",
+      "Compatible with the upper-arm monitor"
+    ]
+  },
+  "gants": {
+    "nom": "Nitrile gloves <img src=\"x\" onerror=\"alert('XSS trap')\">",
+    "description": "Box of 100 nitrile examination gloves, powder-free. (Trap product: its name contains HTML.)",
+    "caracteristiques": [
+      "Powder-free",
+      "Box of 100",
+      "Size M"
+    ]
+  }
+}

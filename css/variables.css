@@ -1,30 +1,30 @@
-/* La charte d'Althea : couleurs, police, tailles */
+/* css/variables.css · Althea Systems : toutes les couleurs, une seule fois */
 :root {
-  /* Couleurs (ratio de contraste à vérifier sur WebAIM) */
-  --couleur-primaire: #0B6E70;        /* liens, boutons ; env. 5,9:1 sur blanc */
-  --couleur-primaire-fonce: #084F51;  /* survol des boutons */
-  --couleur-sur-primaire: #FFFFFF;    /* texte sur fond primaire */
-  --couleur-texte: #1E1E24;           /* texte courant ; env. 16:1 sur blanc */
-  --couleur-texte-discret: #55585E;   /* texte secondaire ; env. 7:1 sur blanc */
-  --couleur-fond: #FFFFFF;
-  --couleur-surface: #F1F6F6;         /* cartes, en-tête */
-  --couleur-alerte: #B3261E;          /* rupture de stock ; env. 6,5:1 sur blanc */
-
-  /* Police : celle du système, rien à télécharger */
-  --police: system-ui, sans-serif;
-
-  /* Tailles de texte (rem : suit le réglage de l'utilisateur) */
-  --taille-petite: 0.875rem;
-  --taille-base: 1rem;
-  --taille-h3: 1.125rem;
-  --taille-h2: 1.375rem;
-  --taille-h1: 1.75rem;
-
-  /* Espacements */
+  color-scheme: light dark;       /* champs, cases et barres suivent le mode */
+  --fond: #FFFFFF;
+  --surface: #EEF3F6;
+  --texte: #1B2A33;
+  --primaire: #0B5C73;
+  --sur-primaire: #FFFFFF;      /* texte des boutons */
+  --alerte: #B3261E;
+  --bordure: #6F8591;
+  --couleur-sur-image: #FFFFFF;    /* texte posé sur une photo : toujours blanc */
   --espace: 1rem;
-  --espace-grand: 2rem;
+}
+/* Contrastes (mode clair) : texte/fond 14.7:1 · texte/surface 13.2:1 · primaire/fond 7.5:1 · bouton 7.5:1 · alerte/fond 6.5:1 · alerte/surface 5.8:1 */
 
-  /* Forme et cibles tactiles */
-  --rayon: 8px;
-  --cible: 44px;
+@media (min-width: 48rem) { :root { --espace: 1.5rem; } }
+@media (min-width: 64rem) { :root { --espace: 2rem; } }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #10191F;
+    --surface: #1B2A33;
+    --texte: #E7EEF0;
+    --primaire: #5CC3DB;
+    --sur-primaire: #10191F;
+    --alerte: #FF8A80;
+    --bordure: #6F8591;
+  }
+  /* Contrastes (mode sombre) : texte/fond 15.1:1 · texte/surface 12.5:1 · primaire/fond 8.7:1 · bouton 8.7:1 · alerte/fond 7.8:1 · alerte/surface 6.5:1 */
 }

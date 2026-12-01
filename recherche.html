@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="titre-recherche">Recherche · Althea Systems</title>
+  <meta name="description" content="Recherchez un produit Althea Systems par nom, prix, catégorie et disponibilité." data-i18n-attr="content:meta-recherche">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
+<header class="entete">
+  <a class="logo" href="index.html"><img src="/img/logo.svg" alt="Althea Systems, accueil" data-i18n-attr="alt:logo-alt" width="160" height="40"></a>
+  <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">Menu</button>
+  <form class="recherche" action="recherche.html" method="get" role="search">
+    <label class="visually-hidden" for="q" data-i18n="recherche-label">Rechercher un produit</label>
+    <input id="q" name="q" type="search" placeholder="Rechercher un produit" data-i18n-attr="placeholder:recherche-label" autocomplete="off" maxlength="100">
+    <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
+  </form>
+  <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-attr="aria-label:menu-principal">
+    <ul class="liste-reset">
+        <li><a href="index.html" data-i18n="nav-accueil">Accueil</a></li>
+        <li><a href="categorie.html" data-i18n="nav-catalogue">Catalogue</a></li>
+        <li><a href="connexion.html" data-i18n="nav-connexion">Se connecter</a></li>
+        <li><a href="inscription.html" data-i18n="nav-inscription">S’inscrire</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d’Althea Systems</a></li>
+        <li><a class="panier" href="panier.html"><span data-i18n="panier">Panier</span></a></li>
+    </ul>
+    <p class="langues"><span data-i18n="langue">Langue :</span>
+      <a href="?lang=fr" data-langue="fr" lang="fr" hreflang="fr">Français</a>
+      <a href="?lang=en" data-langue="en" lang="en" hreflang="en">English</a>
+      <a href="?lang=ar" data-langue="ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+    </p>
+  </nav>
+</header>
+<main id="contenu">
+<h1 data-i18n="recherche-h1">Rechercher un produit</h1>
+<div class="recherche-avancee">
+  <form class="facettes" action="recherche.html" method="get">
+    <p><label for="f-titre" data-i18n="f-nom">Nom du produit</label>
+      <input id="f-titre" name="titre" type="search" maxlength="100"></p>
+    <p><label for="f-description" data-i18n="f-description">Description</label>
+      <input id="f-description" name="description" type="search" maxlength="100"></p>
+    <p><label for="f-carac" data-i18n="f-carac">Caractéristique</label>
+      <input id="f-carac" name="caracteristique" type="search" maxlength="100"></p>
+    <fieldset>
+      <legend data-i18n="prix-euros">Prix en euros</legend>
+      <p><label for="f-min" data-i18n="minimum">Minimum</label>
+        <input id="f-min" name="prixMin" type="number" min="0" step="0.01" inputmode="decimal"></p>
+      <p><label for="f-max" data-i18n="maximum">Maximum</label>
+        <input id="f-max" name="prixMax" type="number" min="0" step="0.01" inputmode="decimal"></p>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="categories">Catégories</legend>
+      <p class="case"><input id="c-diagnostic" type="checkbox" name="categorie[]" value="diagnostic"><label for="c-diagnostic" data-i18n="cat-diagnostic">Diagnostic</label></p>
+      <p class="case"><input id="c-consommables" type="checkbox" name="categorie[]" value="consommables"><label for="c-consommables" data-i18n="cat-consommables">Consommables</label></p>
+    </fieldset>
+    <p class="case"><input id="f-dispo" type="checkbox" name="disponible" value="oui"><label for="f-dispo" data-i18n="dispo-seulement">Disponibles seulement</label></p>
+    <p><label for="f-tri" data-i18n="trier-par">Trier par</label>
+      <select id="f-tri" name="tri">
+        <option value="pertinence" data-i18n="tri-pertinence">Pertinence</option>
+        <option value="prix" data-i18n="tri-prix">Prix</option>
+        <option value="nouveaute" data-i18n="tri-nouveaute">Nouveauté</option>
+        <option value="disponibilite" data-i18n="tri-disponibilite">Disponibilité</option>
+      </select></p>
+    <p><label for="f-ordre" data-i18n="ordre">Ordre</label>
+      <select id="f-ordre" name="ordre">
+        <option value="asc" data-i18n="croissant">Croissant</option>
+        <option value="desc" data-i18n="decroissant">Décroissant</option>
+      </select></p>
+    <button type="submit" data-i18n="filtrer">Filtrer</button>
+  </form>
+  <section class="resultats" aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats" aria-live="polite" data-i18n="tous-produits">Tous les produits</h2>
+    <p id="aucun-resultat" hidden data-i18n="aucun-resultat">Aucun produit ne correspond à votre recherche. Essayez un autre mot ou retirez un filtre.</p>
+    <ul id="resultats-produits" class="produits liste-reset">
+      <!-- les cartes sont créées par js/recherche.js -->
+    </ul>
+  </section>
+</div>
+</main>
+<footer class="pied">
+  <nav aria-label="Informations légales" data-i18n-attr="aria-label:pied-legal">
+    <ul class="liste-reset">
+      <li><a href="cgu.html" data-i18n="nav-cgu">Conditions générales d’utilisation</a></li>
+      <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Contact" data-i18n-attr="aria-label:pied-contact">
+    <ul class="liste-reset">
+      <li><a href="contact.html" data-i18n="nav-contact">Nous contacter</a></li>
+      <li><a href="mailto:contact@althea-systems.example">contact@althea-systems.example</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Réseaux sociaux" data-i18n-attr="aria-label:pied-reseaux">
+    <ul class="liste-reset">
+      <li><a href="https://www.linkedin.com/company/althea-systems" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
+      <li><a href="https://www.instagram.com/althea.systems" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
+    </ul>
+  </nav>
+  <p>© 2026 Althea Systems</p>
+</footer>
+</body>
+</html>

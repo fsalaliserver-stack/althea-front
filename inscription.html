@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="titre-inscription">Créer un compte · Althea Systems</title>
+  <meta name="description" content="Créez votre compte Althea Systems." data-i18n-attr="content:meta-inscription">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
+<header class="entete">
+  <a class="logo" href="index.html"><img src="/img/logo.svg" alt="Althea Systems, accueil" data-i18n-attr="alt:logo-alt" width="160" height="40"></a>
+  <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">Menu</button>
+  <form class="recherche" action="recherche.html" method="get" role="search">
+    <label class="visually-hidden" for="q" data-i18n="recherche-label">Rechercher un produit</label>
+    <input id="q" name="q" type="search" placeholder="Rechercher un produit" data-i18n-attr="placeholder:recherche-label" autocomplete="off" maxlength="100">
+    <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
+  </form>
+  <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-attr="aria-label:menu-principal">
+    <ul class="liste-reset">
+        <li><a href="index.html" data-i18n="nav-accueil">Accueil</a></li>
+        <li><a href="categorie.html" data-i18n="nav-catalogue">Catalogue</a></li>
+        <li><a href="connexion.html" data-i18n="nav-connexion">Se connecter</a></li>
+        <li><a href="inscription.html" aria-current="page" data-i18n="nav-inscription">S’inscrire</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d’Althea Systems</a></li>
+        <li><a class="panier" href="panier.html"><span data-i18n="panier">Panier</span></a></li>
+    </ul>
+    <p class="langues"><span data-i18n="langue">Langue :</span>
+      <a href="?lang=fr" data-langue="fr" lang="fr" hreflang="fr">Français</a>
+      <a href="?lang=en" data-langue="en" lang="en" hreflang="en">English</a>
+      <a href="?lang=ar" data-langue="ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+    </p>
+  </nav>
+</header>
+<main id="contenu">
+<h1 data-i18n="inscription-h1">Créer un compte</h1>
+<form id="form-inscription" class="formulaire" action="inscription.html" method="post">
+  <div class="resume-erreurs" tabindex="-1" hidden></div>
+  <p>
+    <label for="prenom" data-i18n="prenom-label">Prénom (obligatoire)</label>
+    <input id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="50" aria-describedby="erreur-prenom">
+    <span class="erreur" id="erreur-prenom"></span>
+  </p>
+  <p>
+    <label for="nom" data-i18n="nom-label">Nom (obligatoire)</label>
+    <input id="nom" name="nom" type="text" autocomplete="family-name" required maxlength="50" aria-describedby="erreur-nom">
+    <span class="erreur" id="erreur-nom"></span>
+  </p>
+  <p>
+    <label for="courriel" data-i18n="courriel-label">Adresse e-mail (obligatoire)</label>
+    <input id="courriel" name="courriel" type="email" autocomplete="email" required maxlength="254" aria-describedby="erreur-courriel">
+    <span class="erreur" id="erreur-courriel"></span>
+  </p>
+  <div class="champ">
+    <label for="mdp" data-i18n="mdp-label">Mot de passe (obligatoire)</label>
+    <input id="mdp" name="mdp" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="aide-mdp regles-mdp erreur-mdp">
+    <p class="aide" id="aide-mdp" data-i18n="mdp-aide">Le mot de passe doit contenir :</p>
+    <ul class="regles liste-reset" id="regles-mdp">
+        <li data-regle="regle-longueur"><span data-i18n="regle-longueur">8 caractères au moins</span><span class="visually-hidden etat-regle"></span></li>
+        <li data-regle="regle-majuscule"><span data-i18n="regle-majuscule">une majuscule</span><span class="visually-hidden etat-regle"></span></li>
+        <li data-regle="regle-minuscule"><span data-i18n="regle-minuscule">une minuscule</span><span class="visually-hidden etat-regle"></span></li>
+        <li data-regle="regle-chiffre"><span data-i18n="regle-chiffre">un chiffre</span><span class="visually-hidden etat-regle"></span></li>
+        <li data-regle="regle-special"><span data-i18n="regle-special">un caractère spécial</span><span class="visually-hidden etat-regle"></span></li>
+    </ul>
+    <span class="erreur" id="erreur-mdp"></span>
+  </div>
+  <p>
+    <label for="mdp2" data-i18n="mdp2-label">Confirmation du mot de passe (obligatoire)</label>
+    <input id="mdp2" name="mdp2" type="password" autocomplete="new-password" required maxlength="128" aria-describedby="erreur-mdp2">
+    <span class="erreur" id="erreur-mdp2"></span>
+  </p>
+  <p class="case">
+    <input id="cgu" name="cgu" type="checkbox" required aria-describedby="erreur-cgu">
+    <label for="cgu"><span data-i18n="cgu-label">J’accepte les</span> <a href="cgu.html" data-i18n="cgu-lien">conditions générales d’utilisation</a> <span data-i18n="obligatoire">(obligatoire)</span></label>
+    <span class="erreur" id="erreur-cgu"></span>
+  </p>
+  <button type="submit" data-i18n="creer-mon-compte">Créer mon compte</button>
+  <p id="message-compte" aria-live="polite"></p>
+  <p><span data-i18n="deja-un-compte">Déjà un compte ?</span> <a href="connexion.html" data-i18n="se-connecter">Se connecter</a></p>
+</form>
+</main>
+<footer class="pied">
+  <nav aria-label="Informations légales" data-i18n-attr="aria-label:pied-legal">
+    <ul class="liste-reset">
+      <li><a href="cgu.html" data-i18n="nav-cgu">Conditions générales d’utilisation</a></li>
+      <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Contact" data-i18n-attr="aria-label:pied-contact">
+    <ul class="liste-reset">
+      <li><a href="contact.html" data-i18n="nav-contact">Nous contacter</a></li>
+      <li><a href="mailto:contact@althea-systems.example">contact@althea-systems.example</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Réseaux sociaux" data-i18n-attr="aria-label:pied-reseaux">
+    <ul class="liste-reset">
+      <li><a href="https://www.linkedin.com/company/althea-systems" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
+      <li><a href="https://www.instagram.com/althea.systems" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a></li>
+    </ul>
+  </nav>
+  <p>© 2026 Althea Systems</p>
+</footer>
+</body>
+</html>

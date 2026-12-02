@@ -1,4 +1,4 @@
-import { produits } from "./produits.js";
+import { produits, chargerProduits } from "./produits.js";
 import { trierCatalogue, trierPar } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
 import { formaterPrix } from "./outils.js";
@@ -40,8 +40,8 @@ function initialiserCatalogue() {
     actualiser();
 }
 
+await chargerProduits();
 initialiserCatalogue();
-
 const page = window.location.pathname;
 
 if (page.endsWith("recherche.html")) {

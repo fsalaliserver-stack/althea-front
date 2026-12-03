@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
-</head>
+<script type="module" src="js/compte.js"></script></head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
 
@@ -76,18 +76,18 @@
       <p>
         <label for="mot-de-passe">Mot de passe (obligatoire)</label>
         <input id="mot-de-passe" name="mot-de-passe" type="password"
-          autocomplete="new-password" minlength="12" required
+          autocomplete="new-password" minlength="8" required
           aria-describedby="aide-mot-de-passe">
         <span id="aide-mot-de-passe" class="aide">
-          12 caractères au moins.
+          8 caractères au moins.
         </span>
-        <span class="erreur">Choisissez un mot de passe de 12 caractères minimum.</span>
+        <span class="erreur">Choisissez un mot de passe de 8 caractères minimum.</span>
       </p>
 
       <p>
         <label for="confirmation">Confirmer le mot de passe (obligatoire)</label>
         <input id="confirmation" name="confirmation" type="password"
-          autocomplete="new-password" minlength="12" required>
+          autocomplete="new-password" minlength="8" required>
         <span class="erreur">Confirmez votre mot de passe.</span>
       </p>
 
@@ -129,3 +129,5 @@
   </footer>
 </body>
 </html>
+
+

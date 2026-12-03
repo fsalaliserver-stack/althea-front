@@ -1,4 +1,5 @@
-﻿import { produits } from "./produits.js";
+﻿import { trierPar } from "./tri.js";
+import { produits } from "./produits.js";
 import { afficherCatalogue } from "./catalogue.js";
 
 function normaliser(texte) {
@@ -55,7 +56,11 @@ export function initialiserRecherche() {
                 correspondCategorie;
         });
 
-        afficherCatalogue(resultat, liste);
+        const choix = donnees.get("tri");
+        const tries = choix === "nouveaute"
+            ? [...resultat].sort((a, b) => b.dateAjout.localeCompare(a.dateAjout))
+            : trierPar(resultat, choix);
+        afficherCatalogue(tries, liste);
 
         if (nombre) {
             nombre.textContent = `${resultat.length} produit(s) trouvé(s).`;
@@ -68,3 +73,4 @@ export function initialiserRecherche() {
 
     rechercher();
 }
+

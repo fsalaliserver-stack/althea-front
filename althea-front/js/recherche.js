@@ -1,4 +1,4 @@
-import { produits } from "./produits.js";
+﻿import { produits } from "./produits.js";
 import { afficherCatalogue } from "./catalogue.js";
 
 function normaliser(texte) {
@@ -35,9 +35,9 @@ export function initialiserRecherche() {
         const resultat = produits.filter(produit => {
             const texteNom = normaliser(produit.nom);
             const correspondNom = !nom || texteNom.includes(nom);
-            const correspondDescription = !description || texteNom.includes(description);
+            const correspondDescription = !description || normaliser(produit.description || "").includes(description);
             const correspondCaracteristique = !caracteristique ||
-                texteNom.includes(caracteristique);
+                (produit.caracteristiques || []).some(valeur => normaliser(valeur).includes(caracteristique));
 
             const correspondPrix =
                 produit.prix >= prixMin && produit.prix <= prixMax;

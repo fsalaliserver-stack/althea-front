@@ -1,4 +1,4 @@
-import { produits, chargerProduits } from "./produits.js";
+﻿import { produits, chargerProduits } from "./produits.js";
 import { trierCatalogue, trierPar } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
 import { formaterPrix } from "./outils.js";
@@ -40,8 +40,45 @@ function initialiserCatalogue() {
     actualiser();
 }
 
-await chargerProduits();
-initialiserCatalogue();
+async function demarrerCatalogue() {
+    const message = document.createElement("p");
+    message.setAttribute("role", "status");
+    message.setAttribute("aria-live", "polite");
+
+    if (liste) liste.before(message);
+    else document.querySelector("main")?.prepend(message);
+
+    while (true) {
+        message.textContent = "Chargement des produits...";
+        liste?.setAttribute("aria-busy", "true");
+
+        try {
+            await chargerProduits();
+            message.remove();
+            liste?.removeAttribute("aria-busy");
+
+            if (!location.pathname.endsWith("recherche.html")) {
+                initialiserCatalogue();
+            }
+            return;
+        } catch (erreur) {
+            liste?.removeAttribute("aria-busy");
+            message.textContent = "Impossible de charger les produits. ";
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "btn";
+            bouton.textContent = "Réessayer";
+            message.append(bouton);
+
+            await new Promise(resolve => {
+                bouton.addEventListener("click", resolve, { once: true });
+            });
+        }
+    }
+}
+
+await demarrerCatalogue();
 const page = window.location.pathname;
 
 if (page.endsWith("recherche.html")) {

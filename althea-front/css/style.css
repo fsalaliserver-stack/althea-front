@@ -681,3 +681,16 @@ label {
     content: " (" attr(href) ")";
   }
 }
+
+/* Affichage de droite a gauche */
+html[dir="rtl"] body {
+    direction: rtl;
+    text-align: start;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] textarea {
+    text-align: start;
+}
+html[dir="rtl"] input[type="email"] {
+    direction: ltr;
+}

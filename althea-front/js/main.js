@@ -1,4 +1,5 @@
-﻿import { produits, chargerProduits } from "./produits.js";
+﻿import "./i18n.js";
+import { produits, chargerProduits } from "./produits.js";
 import { trierCatalogue, trierPar } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
 import { formaterPrix } from "./outils.js";
@@ -99,3 +100,4 @@ if (page.endsWith("inscription.html")) {
 }
 
 export { formaterPrix };
+

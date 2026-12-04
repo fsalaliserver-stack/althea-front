@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tensiometre-bras",
+    "nom": "Tensiomètre électronique de bras",
+    "prix": 89.9,
+    "stock": 0,
+    "prioritaire": true,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-09-02",
+    "description": "Tensiomètre automatique pour cabinet et visite à domicile. Mesure en 30 secondes, détection des battements irréguliers.",
+    "caracteristiques": [
+      "Brassard 22 à 42 cm",
+      "Mémoire 2 × 60 mesures",
+      "4 piles AA ou secteur"
+    ]
+  },
+  {
+    "id": "oxymetre",
+    "nom": "Oxymètre de pouls au doigt",
+    "prix": 34.5,
+    "stock": 25,
+    "prioritaire": false,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-10-14",
+    "description": "Mesure la saturation en oxygène et le pouls en quelques secondes, écran OLED lisible.",
+    "caracteristiques": [
+      "Écran OLED",
+      "2 piles AAA",
+      "Arrêt automatique"
+    ]
+  },
+  {
+    "id": "stethoscope",
+    "nom": "Stéthoscope double pavillon",
+    "prix": 64,
+    "stock": 12,
+    "prioritaire": true,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-06-20",
+    "description": "Stéthoscope pour adulte et enfant, membrane double fréquence, tubulure sans latex.",
+    "caracteristiques": [
+      "Sans latex",
+      "Membrane double fréquence",
+      "Longueur 72 cm"
+    ]
+  },
+  {
+    "id": "thermometre",
+    "nom": "Thermomètre frontal sans contact",
+    "prix": 42,
+    "stock": 40,
+    "prioritaire": false,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-10-01",
+    "description": "Prise de température sans contact en une seconde, alarme de fièvre.",
+    "caracteristiques": [
+      "Infrarouge",
+      "Mémoire 32 mesures",
+      "Alarme de fièvre"
+    ]
+  },
+  {
+    "id": "otoscope",
+    "nom": "Otoscope à LED",
+    "prix": 78,
+    "stock": 7,
+    "prioritaire": false,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-03-11",
+    "description": "Examen du conduit auditif avec un éclairage LED froid, 10 spéculums fournis.",
+    "caracteristiques": [
+      "Éclairage LED",
+      "Grossissement × 3",
+      "10 spéculums"
+    ]
+  },
+  {
+    "id": "poignet",
+    "nom": "Tensiomètre de poignet",
+    "prix": 49.9,
+    "stock": 18,
+    "prioritaire": true,
+    "categorie": "diagnostic",
+    "dateAjout": "2026-08-27",
+    "description": "Tensiomètre compact pour le suivi à domicile, avec indicateur de bonne position.",
+    "caracteristiques": [
+      "Tour de poignet 13,5 à 21,5 cm",
+      "Mémoire 2 × 90 mesures",
+      "2 piles AAA"
+    ]
+  },
+  {
+    "id": "brassard",
+    "nom": "Brassard grande taille 32-52 cm",
+    "prix": 24,
+    "stock": 0,
+    "prioritaire": false,
+    "categorie": "consommables",
+    "dateAjout": "2026-05-05",
+    "description": "Brassard de rechange pour les bras forts, compatible avec notre tensiomètre de bras.",
+    "caracteristiques": [
+      "Tour de bras 32 à 52 cm",
+      "Lavable",
+      "Compatible tensiomètre de bras"
+    ]
+  },
+  {
+    "id": "gants",
+    "nom": "Gants nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">",
+    "prix": 12.9,
+    "stock": 60,
+    "prioritaire": false,
+    "categorie": "consommables",
+    "dateAjout": "2026-10-20",
+    "description": "Boîte de 100 gants d’examen en nitrile, sans poudre. (Produit piège : son nom contient du HTML.)",
+    "caracteristiques": [
+      "Sans poudre",
+      "Boîte de 100",
+      "Taille M"
+    ]
+  }
+]
